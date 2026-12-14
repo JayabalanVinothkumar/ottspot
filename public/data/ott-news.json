@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-14T20:48:30Z",
+  "updatedAt": "2026-12-14T21:08:02Z",
   "items": [
+    {
+      "id": "ml-the-man-with-the-bag-prime-video",
+      "title": "The Man With The Bag",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-02",
+      "platform": "Prime Video",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1MYTRnTWRHX0V0Ym1TUm5XN3lBYm0xM2VuNExEQlJPR3ZadWxwTmtXUE8wSU12bVR5U3dMSzF3dmpvVGZ0RHhBVENsVWlYYTZhZWgteDY0X2haenZEVG9EQ1RLREZjSXhBTmV3ODQ2NUZmRlY3MlBMYmdpWDVicmvSAYQBQVVfeXFMTzJKQzQyMUlSM1RyZEpJMU4wTWF6NHNMTWVqMGpiOWNHTXFEc29IZ1k1Nm1HQ2FSZ3dRZmZVNlB3bEJfS0dmTnl5VDlBYjdEMmFjWUh2MzR4bWFPVGdJM1EzeVVpQ2tRVXByY3M5Wm1PZzB5RjRzRXppTDhmLXhIWlZ3bGFu?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
     {
       "id": "ta-black-gold-sun-nxt",
       "title": "Black Gold",
@@ -20,6 +38,24 @@
       "checkedAt": "2026-12-14"
     },
     {
+      "id": "ml-bolagolam-manorama-max",
+      "title": "Bolagolam",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "Manorama Max",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0zOE1xbzhwSTdSZEx3TVJlOU5NUGhJbnc1ZW0wUkRhbWFTMjZyYzJUTGk0Y2F3V2Fqb2VudUlER0luQWNqcGlZX1h0bnp2Vmhmcm5ONTlSSVpUS0pqUTJWb2p6c2ZhcWRUY05FaXlvYVHSAXZBVV95cUxNeDgyX2pwWS1JN2JmYTRlMTQ2VFNEbzgtREVMc3hyMG9aQ2wxazR2aGZja1otZVpkTldXUlJOVDNORjNOX3RXclJWazAwQm1yQzJXV3RiRV83WGdJbXdjQllSWkFwb21uVUVjd1hJUmhBcDN2elJn?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "hi-dalimb-zee5",
       "title": "Dalimb",
       "language": "hi",
@@ -33,6 +69,24 @@
         {
           "name": "Sacnilk",
           "url": "https://www.sacnilk.com/news/new-ott-releases-this-week-november-30-to-december-6-2026-panchayat-season-5-scene-dalimb-o-saathi-re-and-more"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-o-saathi-re-netflix",
+      "title": "O Saathi Re",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ybm9wSGRhUl9TT21OZ3R4ZWlRZDhVeE9tNWI2ejlDV3dNTUVPdnNiUm9hbWxabzRxUzdiZzVfRDRuSXotb0NxcnpjY3BUUTBQYmpkSmJPQ3VHZVp1cnJMRmYwaVdibEN4SGppeFBTT0ZrT0FSUjBObEFtV2fSAYIBQVVfeXFMTnoya2t1WnFxWkt4R0hOeEN1X1o2UDNhQTk1QkhETER1NkxmTzF4dWoybGYydGxDQkpQYUtiMkpNT0JTd1ZhWGRfUURRLUFhbFFZT2V3YWZETEYwLU90SmJGa2dzWThNNTZMbWlmVmJxV1JtUXpROVROdDdHMFRxcWJSZw?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
@@ -69,6 +123,10 @@
         {
           "name": "TechnoSports",
           "url": "https://technosports.co.in/malayalam-ott-releases-week/"
+        },
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8xOUEzSWtKdWktbmlGUjRpOXZ1d1BDN3FIZkVXb2c3NnZQdDBtV1NXbDc0cnZCQ1VFVExteHI4VzZZVjhjdXhYMmRMZE84dlNUcTJLX0Nyc1JGQk1RUGtaNmxtRGZsOVhDMjhOMEI1ZDdPZUJVS2ExWlR1c9IBgAFBVV95cUxQYmVGVmJrd0VVSHRXU2ZIU1FCRV8xWVNzaTNDSDE5Tkhabmg4eXd5N1JkaTk0ZXRXbVAzMW1HN3RPM0Q0cEQyTEpoMXdFRU9TWVItdnlMUVc1eEx0TGZpX3RkRkxZcWFKejlIM1o0dGZBRVFNSDN5V0x4dXFmcHVRbQ?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
@@ -149,6 +207,10 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        },
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55ekRGeVVBbFB2aFVsNHMxeEw0WjdmM0JJN1JEREl1MjFBbzV3cUJ5UERfR0ZDbk82cTQ2NU9BVFBPUFN0Yjhic181akRaSkhXZGZYemVBdGp0MHVlSGx4Z01iMXhHTVlQX1HSAW9BVV95cUxOTnR0Q2xTWmxmYkI5OTJ4QkRpZzd0NFdSWm9zYktYQnpqeWZsTGdLUERaWmhyU21USmd3SmRCWG9pc1huOHJOT2RmSjc4ZVA2eDhCNk04NlZNaTUxQThOaTU3YzVzQ2FiUlZIZHpfQ0U?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
@@ -172,6 +234,42 @@
       "checkedAt": "2026-12-14"
     },
     {
+      "id": "ml-prahaar-the-untold-story-of-ujjwal-nikam-netflix",
+      "title": "Prahaar: The Untold Story of Ujjwal Nikam",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE02TzVBbWlXNW1GU2xEQ3ZlV2tLTFZjQm82d3VNWThfRXJXamQ3NF9JMUlIeFlSVmpTNUc2OF93R1JYaWpIdDlaUzZyTkVXd2UxTUNZYm05Rk1fMXAtY3VYdlEtS081TFdJNEl6MFJhR1HSAXZBVV95cUxNdk5kLVNjZ1RzLWwxOWx0MHJubVpvUENGNUtoNU1QamwtRHZJRDZKVGduLVhSbTlNSTctNEFNbUdCUWxhdmZKQWV3TXlTdU5GUFUxSndxSHQxQVdheW5rVkRHWVJHV1A2cGFaUnhwbHJHajQwNnNn?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-aarambham-oru-albaniyo-katha-saina-play",
+      "title": "Aarambham Oru Albaniyo Katha",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-12",
+      "platform": "Saina Play",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9SWW94U0Y0dXJ6R0FNbXc1YldiME9NYXM5cnJ2YnIxNDBvanBXSFcxUGtRM1F2aTFkU3VEN1hnZGF0ME1xLUw4OW5oWGRaXzV0RE1uMzk2OFJMci1xaG9yRmdvTTl6d2xhbkJ1dzdXRzVSRFnSAXhBVV95cUxNWF9iWnNtWkoyNG1hdGxFRHhHdk1GVWh3UE85RTZMN3RNVmFfQWVhaHVVcDBPdW1tMXhsZW01VGZkdmpQRC12bDZySDR5TmZoa1F4S240ajZEcS16ZVNsMHhSdWE4RkdudmtTTFBzTTlzSGhOVFRHdWc?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
       "id": "te-ene-repeat-netflix",
       "title": "ENE Repeat",
       "language": "te",
@@ -185,6 +283,28 @@
         {
           "name": "Pratidin Time",
           "url": "https://www.pratidintime.com/entertainment/south-ott-releases-this-week-6-tamil-malayalam-and-telugu-movies-and-shows-to-watch-12907460"
+        },
+        {
+          "name": "theopenpress.in",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFotNS01YU5ZZWVrT1I0WHY4UW92RUJ0OUZ0MVA3b25KVGpQMUFRZ01nY0RSUGstaWdBVHlDaWZTOV9zS2NxeFNnbEhrckVQak41aWNPUU1OSjI5blM1UjdZcmJLenh4LW1DRUIzOFZNTk92MW5ZYWU1SzlIZGUwQVRoOVQzTk10S3E0b3BnWQ?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-ramayana-part-one-jiohotstar",
+      "title": "Ramayana: Part One",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-17",
+      "platform": "JioHotstar",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA1OG9YTjB1eXhMc3pnbWV6dW1fVE1uRUU3ck45R0Z5YzhWYm15T0d2UU1fWGdLbmttMlUtUGw2Ujg3QWZtLWRUVzlHZUFBQnNYV005RHpIUGg2RGlKMUFVV1JxYU96R0p6ekpfbmlxc2hqbW83ZGx1RHBn0gF_QVVfeXFMT1B0MG1VX2VabFc1QmljQjhxWUFMWUpERFg2X3gtSFZsd3BiZk14dVU3REF5czdOOGtWazF4bnFlUEJuNkFvb2VzekVhekZfTWM0VFZDV2JtZUc0SDA1MjR5NElzWndnSG1NTmxURXBZQjRQaWpOZ0IwX1d6VW1tbw?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
@@ -201,16 +321,34 @@
       "status": "reported",
       "sources": [
         {
-          "name": "The Week",
-          "url": "https://www.theweek.in/news/entertainment/2026/12/14/aakasamlo-oka-tara-box-office-and-ott-release.html"
-        },
-        {
           "name": "123telugu",
           "url": "https://www.123telugu.com/mnews/ott-buzz-aakasamlo-oka-tara-to-stream-on-netflix-from-december-18-hk.html"
         },
         {
           "name": "FilmiBeat",
           "url": "https://www.filmibeat.com/telugu/movies/aakasamlo-oka-tara/ott.html"
+        },
+        {
+          "name": "123telugu.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeHU4RmYycHpiRWMzQUFsZS1YakJJVV9ISDhYbjdyNjd6di14aTJaRzhaRzJiaVhvSVRlZG9sejdhTkN0WXBxamhyRFpWMG1TRUM4NV96QktOOTR1VE1CZnBjVnd2dTU1aEFUMDc5VHBrUE42UUtXZVNGb3RBVm5aZkdBMlJCd3QwaDZyUlBIdEttaVpvU0d1VTg4RS1FcEdheExYSWNwa2_SAbABQVVfeXFMT3VsUC1EYjlRVlJLR29nR2F6SE93VGMxUHY4UzdfczlLU0U0TDVPUWJrM3hna0MySjRDeGJGdHNRWXU4UjAxMzhVaGRwWkRYVnZ4OHp5UHl5ZHJmU2R0S1BtdHJqSkJETmRKamowZ25lcnUxVXAxelZFN2ZaRDA3dU9sMU9LZ0tVOS1BcDRRTXVZOVRFTXVlcE1IRUlGMXhTZUR1UXZZeE44SzAtQ2pnWEY?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-ayogya-2-zee5",
+      "title": "Ayogya 2",
+      "language": "ml",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "ZEE5",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE15TGpIa0Z6SDlndVItUWNxa3VzYzlTMXEzVXR2UzMwcS1LamFXbElTR1JmbDVqbHE0ZnFUMm9Rd0l0MHpSckNyU1FMazRWYkJveTlhVzNDaFdpaFd1cFBwN1RaZzZhQdIBa0FVX3lxTE5yOExDSnZ6dVhVbmxlZjk3YVlOcU1rUC1SdGF3bkJnUXBzVk1PWkhCMTlTeFFOZFJEQnVIQzBnZVpxbEE3T0hRUlYyU1VFWkpybFdRSWdBcW0xYWN6MGhFaGRENWFLbnE2bE1z?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
@@ -233,6 +371,68 @@
         {
           "name": "MediaNews4U",
           "url": "https://www.medianews4u.com/malayalam-comedy-melcow-pondicherry-to-premiere-on-jiohotstar-on-december-18/"
+        },
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5nN0gwZ3ZLekFKMjlUN2ZIdVFPenZDV3pGU05rWHVaNzE1UHE3a1dfcUROVnI0UlFLN3JIWk5ibmtCM2dRTzI5NDU1Y0RPTmdDZFVPa3BNSmYyNGFxdXZrdWV1VHBSNEsyWlNhV2JKNjdxQjdCWVR5RHNR0gF_QVVfeXFMTzMyOHdBMklMOUJ5elFodmxfTVdwZkhJUkJUaUhHaUI4VG5LSm82ZkVDNzkya2x2R25GcmFRVmxjWTFvaklMdFl3dkRuUFh5YUNQQVo2NXNxTUZlZU1VOFRxUzNYQ2NOdUp3clREYmZOdFl6MnZvdWgwdW9pdWFvZw?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ta-sathyavan-savithiri-zee5",
+      "title": "Sathyavan Savithiri",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "ZEE5",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "theopenpress.in",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc1l4ck5nZzIyeVJrZ2M2V1FpMElxSGRJVFRibUNGb1NwVm11bzJMNVBRa1VURGU3SmU5UzVCUVhaM05vVVBFRG9uNjg0eU1ZLTlsSGhzSE5YMThreTdfUUhPdzF3MEV5YnI5VjJnZWtLX01hRUp0Y09fSTNPMGpsM0VZYloxZnNHU1J3SVg1ajlIVUNmMG80Vlg5MkhXQkVmdGxQdzJR?oc=5"
+        },
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1LWG5zdWx3eTRtaFpuZXFfcTIxNHMxUnZuN3hBelBqSHlkMnhMX1pJc2t0X2s2Y2hKY0xpSnlwQklUVHhxOE5IdW9KWG81UXJCYl9ySEY4NHdYNjg4b2VYUjZlUWk2aDZfUDhfR1RDMGRSWl9zM2IwSkR30gF_QVVfeXFMUE9DaTcxdnhtQl9aVWVIcEdoOUhQekZsUlRMcXFGSEpib01IWlFoNGJoS0VaREJzbF9qQ3JQWGRKbWh6cGV0YzdkSEFiTHhTbFVPTnlLbjNEckh2LVI1b2drUUxMWWNmcW83bWdZWkc3THNrckRUVmVLaXM4eTdYUQ?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ta-adhure-hum-adhure-tum-netflix",
+      "title": "Adhure Hum Adhure Tum",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-24",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBCRG9OdGZuMW80LTFxZERYeUVDelVtbmEzNFREMEFBZUE0LXFXenl2OEllUEhURW9OZlBGalRZV3FoR0ZuT1RySmtDODhHZXVSVXlUVkRwTHAtc2hzaGY0Y2dKZEhDeEg0WjlwckFtNnZIQlZwdmfSAXZBVV95cUxQQkRvTnRmbjFvNC0xcWREWHlFQ3pVbW5hMzRURDBBQWVBNC1xV3p5djhJZVBIVEVvTmZQRmpUWVdxaEdGbk9UckprQzg4R2V1UlV5VFZEcExwLXNoc2hmNGNnSmRIQ3hINFo5cHJBbTZ2SEJWcHZn?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ta-once-more-sonyliv",
+      "title": "Once More",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-24",
+      "platform": "SonyLIV",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Kerala TV",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB3U2FwcFQ2MG9KMVZUZXF0SmUzUExhbVZvUENMUk90VkZxQ3pCTG51N2VQUm9KbVJLS3RnMVFNVWVxakpwbWdwMEYxUG8xRFZGNGkybDhReEVReHJySkRHSmw2VWFHRDFnZWxJVTBodkxmZ9IBd0FVX3lxTE9yUEdtaGdoeGlvZHB4M0g5VmxpQjBNTDUyd1djSkItV3N5MUhHRkhHSG9NVWdpM0tzcC1ZT2tySzk4cFlheV92NnZISFV4aDVwZlE0a3lHTWYtUFVUZHY2ZHRrQUk5c0U4cHhwWnhpU1ROOWVEeUM0?oc=5"
         }
       ],
       "checkedAt": "2026-12-14"
