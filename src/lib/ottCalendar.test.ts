@@ -86,7 +86,7 @@ describe('waiting for an OTT date', () => {
 });
 
 describe('news dates', () => {
-  const base = { language: 'te', status: 'reported' as const, sources: [{ name: 'Site', url: 'https://example.org/a' }], checkedAt: '2026-12-14', platform: 'Netflix' };
+  const base = { language: 'te', lang: 'te', status: 'reported' as const, sources: [{ name: 'Site', url: 'https://example.org/a' }], checkedAt: '2026-12-14', platform: 'Netflix' };
   const tm = (id: number, date: string): CalEntry => ({ id, title: `M${id}`, poster: null, date, country: 'IN', note: null, streamingIn: [], mine: false, tmdb: true });
 
   it('attaches a report to the TMDB entry with the same movie and date', async () => {
@@ -126,5 +126,15 @@ describe('news dates', () => {
     const m = { id: 1, title: 'Aakasam Lo Oka Tara', original_title: 'Aakasamlo Oka Tara', original_language: 'te' };
     expect(newsForMovie(file, m).map((n) => n.id)).toEqual(['x']);
     expect(newsForMovie(file, { ...m, id: 55, title: 'Z', original_title: 'Z' }).map((n) => n.id)).toEqual(['y']);
+  });
+});
+
+describe('matching news to TMDB', () => {
+  it('needs the same title and prefers the language and year', async () => {
+    const { pickMovie } = await import('./news');
+    const m = (id: number, title: string, lang: string, date: string) => ({ id, title, original_language: lang, release_date: date, poster_path: null });
+    const movies = [m(1, 'John Doe', 'en', '2019-01-01'), m(2, 'John Doe', 'ta', '2026-10-01'), m(3, 'John Doe Returns', 'ta', '2026-10-01')];
+    expect(pickMovie({ title: 'John Doe', language: 'ml', year: null }, movies)).toEqual({ movieId: 2, poster: null, lang: 'ta' });
+    expect(pickMovie({ title: 'Once More', language: 'ta', year: null }, movies)).toEqual({ movieId: null, poster: null, lang: null });
   });
 });

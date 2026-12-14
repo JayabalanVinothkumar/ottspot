@@ -15,7 +15,7 @@ describe('headline rules', () => {
     ['Sarvam Maya OTT release: Nivin Pauly film streams on JioHotstar from January 30 - X', 'ml', { title: 'Sarvam Maya', date: '2027-01-30', platform: 'JioHotstar', language: 'ml' }]
   ];
   for (const [h, lang, want] of cases) {
-    it(h, () => expect(parseHeadline(h, pub, lang)).toEqual(want));
+    it(h, () => expect(parseHeadline(h, pub, lang)).toMatchObject(want));
   }
 
   const rejected = [
@@ -25,8 +25,12 @@ describe('headline rules', () => {
     'Donga Naa Koduku OTT Release Date: When And Where To Watch Mouli Tanuj Prashanth And Sushmitha Shetty’s Film - FilmiBeat',
     'Aakasamlo Oka Tara box office collection day 20 - X',
     '6 Tamil, Telugu and Kannada OTT Releases to Watch This Week - Pinkvilla',
-    'Film X to stream on Netflix and Prime Video on December 20 - X'
+    'Film X to stream on Netflix and Prime Video on December 20 - X',
+    'FACT CHECK: Ramayanas to stream on JioHotstar from December 17 - X'
   ];
+  it('cuts trailing verbs and dates from titles', () => {
+    expect(parseHeadline('Sathyavan Savithiri Premieres December 18 on ZEE5 - X', pub, 'ta')?.title).toBe('Sathyavan Savithiri');
+  });
   for (const h of rejected) it(`rejects: ${h}`, () => expect(parseHeadline(h, pub, 'te')).toBeNull());
 
   it('only accepts one exact day', () => {
@@ -45,11 +49,12 @@ describe('collecting', () => {
   });
 
   it('votes on the date and keeps matching sources', () => {
-    const h = (date, source, day) => ({ title: 'Aakasamlo Oka Tara', language: 'te', date, platform: 'Netflix', source, link: `https://x/${source}`, pub: new Date(`2026-12-${day}`) });
+    const h = (date, source, day) => ({ title: 'Aakasamlo Oka Tara', language: source === 'C' ? 'ml' : 'te', languageNamed: false, date, platform: 'Netflix', source, link: `https://x/${source}`, pub: new Date(`2026-12-${day}`) });
     const [c] = combine([h('2026-12-18', 'A', 10), h('2026-12-18', 'B', 11), h('2026-12-25', 'C', 12)]);
     expect(c.date).toBe('2026-12-18');
     expect(c.sources.map((s) => s.name)).toEqual(['B', 'A']);
     expect(c.disagree).toEqual(['2026-12-25', '2026-12-18']);
+    expect(c.language).toBe('te');
   });
 
   it('updates existing items by title, adds new ones and drops old ones', () => {

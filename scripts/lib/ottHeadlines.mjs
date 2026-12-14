@@ -44,6 +44,7 @@ const REJECT = [
   /\b(?:top|best)\s+\d+\b|\b\d+\s+(?:new\s+)?(?:movies|films|titles|shows)\b/i,
   /\bseason\s*\d|\bseries\b|\bepisode|\bweb ?show\b|\breality show\b|\bbigg boss\b|\bdocu-?series\b/i,
   /\b(?:likely|expected|tentative|rumou?r|could|may|might|soon|reportedly in)\b/i,
+  /\bfact[\s-]*check\b|\bexplained\b|\bvs\.?\b/i,
   /\bbox office\b|\bcollection\b|\breview\b|\btrailer\b|\bteaser\b/i,
 ];
 
@@ -102,6 +103,7 @@ function cleanTitle(raw) {
   if (quoted) return quoted[1].trim();
   t = t.replace(POSSESSIVE, '');
   t = t.replace(DESCRIPTOR, '');
+  t = t.replace(/\s+(?:premieres?|streams?|streaming|arrives?|releases?|lands?|debuts?|drops?)\b.*$/i, '');
   t = t.replace(/\s+(?:movie|film)$/i, '');
   return t.replace(/^[\s'"‘’“”]+|[\s'"‘’“”,:.\-–]+$/g, '').trim();
 }
@@ -124,6 +126,7 @@ export function titleIn(headline) {
     const words = t.split(/\s+/).filter(Boolean);
     if (!t || words.length > 7 || t.length < 2) continue;
     if (/\b(?:ott|releases|this week|movies|films|list|watch)\b/i.test(t)) continue;
+    if (DATE_MD.test(t) || DATE_DM.test(t) || /\b20\d\d\b/.test(t)) continue;
     if (/^(?:netflix|prime video|jiohotstar|zee5|sonyliv|sun nxt|aha)$/i.test(t)) continue;
     return t;
   }
@@ -143,9 +146,10 @@ export function parseHeadline(headline, published, queryLang) {
   if (!date) return null;
   const title = titleIn(headline);
   if (!title) return null;
-  const language = languageIn(h) ?? queryLang;
+  const named = languageIn(h);
+  const language = named ?? queryLang;
   if (!LANGUAGES[language]) return null;
-  return { title, date, platform, language };
+  return { title, date, platform, language, languageNamed: !!named };
 }
 
 export function slug(s) {

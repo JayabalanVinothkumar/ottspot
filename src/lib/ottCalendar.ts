@@ -270,9 +270,18 @@ export async function loadCalendar(
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
     awaiting.sort((a, b) => b.released.localeCompare(a.released));
-    const langNews = newsFile.items.filter((n) => n.language === lang && n.date >= from && n.date <= to);
+    // Check every report in the window against TMDB: it must be a movie TMDB knows, in this language.
+    const inWindow = newsFile.items.filter((n) => n.date >= from && n.date <= to);
     const resolved: ResolvedNews[] = [];
-    for (const n of langNews) resolved.push(await resolveNews(n));
+    const q = [...inWindow];
+    await Promise.all(
+      [0, 1, 2, 3].map(async () => {
+        while (q.length) {
+          const r = await resolveNews(q.shift()!);
+          if (r.movieId && (r.lang ?? r.language) === lang) resolved.push(r);
+        }
+      })
+    );
     const merged = mergeNews(entries, awaiting, resolved, from, to);
     const checkedAt = await writeCache(key, merged);
     return { ...merged, checkedAt, stale: false };

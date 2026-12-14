@@ -54,6 +54,7 @@ export interface SearchMovie {
   media_type: 'movie';
   id: number;
   title: string;
+  original_title?: string;
   release_date?: string;
   original_language: string;
   poster_path: string | null;

@@ -64,38 +64,50 @@ export function normalizeTitle(t: string): string {
 }
 
 export interface ResolvedNews extends NewsItem {
-  movieId: number | null;
+  movieId: number | null; // null when TMDB has no movie with this title (then the item is not shown)
   poster: string | null;
+  lang: string | null; // the movie's original language according to TMDB
 }
 
-/** Finds the TMDB movie for a news item (by id, else by title and language), cached on the device. */
+type Match = { movieId: number | null; poster: string | null; lang: string | null };
+
+/** Pure choice of the TMDB movie for a news item: same title required, then language and year break ties. */
+export function pickMovie(
+  item: Pick<NewsItem, 'title' | 'language' | 'year'>,
+  movies: { id: number; title: string; original_title?: string; original_language: string; release_date?: string; poster_path: string | null }[]
+): Match {
+  const want = normalizeTitle(item.title);
+  const same = movies.filter((m) => normalizeTitle(m.title) === want || normalizeTitle(m.original_title ?? '') === want);
+  const score = (m: (typeof movies)[number]) =>
+    (m.original_language === item.language ? 10 : 0) +
+    (['ta', 'ml', 'te', 'hi', 'kn'].includes(m.original_language) ? 5 : 0) +
+    (item.year && m.release_date?.startsWith(String(item.year)) ? 3 : 0) +
+    (m.release_date && m.release_date >= String(new Date().getFullYear() - 1) ? 2 : 0);
+  const best = same.sort((a, b) => score(b) - score(a))[0];
+  return best ? { movieId: best.id, poster: best.poster_path, lang: best.original_language } : { movieId: null, poster: null, lang: null };
+}
+
+/** Finds the TMDB movie for a news item (by id, else by exact title), cached on the device for a week. */
 export async function resolveNews(item: NewsItem): Promise<ResolvedNews> {
   if (item.tmdbId) {
-    // The file names the movie: trust it and only look up the poster.
     try {
       const { movie } = await getMovie(item.tmdbId);
-      return { ...item, movieId: item.tmdbId, poster: movie.poster_path };
+      return { ...item, movieId: item.tmdbId, poster: movie.poster_path, lang: movie.original_language };
     } catch {
-      return { ...item, movieId: item.tmdbId, poster: null };
+      return { ...item, movieId: item.tmdbId, poster: null, lang: item.language };
     }
   }
-  const key = `news:resolve:${item.id}`;
-  const cached = await readCache<{ movieId: number | null; poster: string | null }>(key, 7 * 864e5);
+  const key = `news:match2:${normalizeTitle(item.title)}:${item.year ?? ''}`;
+  const cached = await readCache<Match>(key, 7 * 864e5);
   if (cached?.fresh) return { ...item, ...cached.value };
   try {
     const hits = await searchMulti(item.title);
-    const want = normalizeTitle(item.title);
-    const movies = hits.filter((h) => h.media_type === 'movie') as Extract<Awaited<ReturnType<typeof searchMulti>>[number], { media_type: 'movie' }>[];
-    const score = (m: (typeof movies)[number]) =>
-      (m.original_language === item.language ? 10 : 0) +
-      (normalizeTitle(m.title) === want ? 5 : 0) +
-      (item.year && m.release_date?.startsWith(String(item.year)) ? 3 : 0);
-    const best = movies.filter((m) => m.original_language === item.language).sort((a, b) => score(b) - score(a))[0];
-    const value = { movieId: best?.id ?? null, poster: best?.poster_path ?? null };
+    const movies = hits.filter((h): h is Extract<(typeof hits)[number], { media_type: 'movie' }> => h.media_type === 'movie');
+    const value = pickMovie(item, movies);
     await writeCache(key, value);
     return { ...item, ...value };
   } catch {
-    return { ...item, movieId: null, poster: null };
+    return { ...item, movieId: null, poster: null, lang: null };
   }
 }
 
@@ -103,6 +115,6 @@ export async function resolveNews(item: NewsItem): Promise<ResolvedNews> {
 export function newsForMovie(file: NewsFile, movie: { id: number; title: string; original_title: string; original_language: string }): NewsItem[] {
   const titles = new Set([normalizeTitle(movie.title), normalizeTitle(movie.original_title)]);
   return file.items
-    .filter((n) => (n.tmdbId ? n.tmdbId === movie.id : n.language === movie.original_language && titles.has(normalizeTitle(n.title))))
+    .filter((n) => (n.tmdbId ? n.tmdbId === movie.id : titles.has(normalizeTitle(n.title))))
     .sort((a, b) => a.date.localeCompare(b.date));
 }

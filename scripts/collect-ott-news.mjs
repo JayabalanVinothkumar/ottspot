@@ -53,16 +53,20 @@ async function fetchRss(q) {
     } catch (e) {
       console.warn(`  ${q}: ${e.message}`);
     }
-    await new Promise((r) => setTimeout(r, 3000));
+    await new Promise((r) => setTimeout(r, 10000));
   }
   return [];
 }
 
-/** Picks the most-reported date and platform for each movie; ties go to the newest headline. */
+/**
+ * One entry per movie title: the most-reported date and platform win (ties go to the newest headline).
+ * Language: one a headline names beats the language of the search that found it.
+ * The app checks every entry against TMDB, which has the final say on the movie and its language.
+ */
 export function combine(hits) {
   const groups = new Map();
   for (const h of hits) {
-    const k = titleKey(h.language, h.title);
+    const k = titleKey('x', h.title);
     groups.set(k, [...(groups.get(k) ?? []), h]);
   }
   const out = [];
@@ -74,6 +78,9 @@ export function combine(hits) {
       const best = Math.max(...count.values());
       return list.find((h) => count.get(h[field]) === best)[field];
     };
+    const named = list.filter((h) => h.languageNamed);
+    const language = (named.length ? named : list).reduce((acc, h) => ((acc[h.language] = (acc[h.language] ?? 0) + 1), acc), {});
+    const lang = Object.entries(language).sort((a, b) => b[1] - a[1])[0][0];
     const date = vote('date');
     const platform = vote('platform');
     const agree = list.filter((h) => h.date === date && h.platform === platform);
@@ -84,7 +91,7 @@ export function combine(hits) {
       if (sources.length === 3) break;
     }
     const dates = [...new Set(list.map((h) => h.date))];
-    out.push({ title: agree[0].title, language: agree[0].language, date, platform, sources, disagree: dates.length > 1 ? dates : null });
+    out.push({ title: agree[0].title, language: lang, date, platform, sources, disagree: dates.length > 1 ? dates : null });
   }
   return out;
 }
@@ -93,8 +100,7 @@ export function mergeIntoFile(file, found, checkedAt, keepAfter) {
   const items = file.items.filter((i) => i.date >= keepAfter).map((i) => ({ ...i }));
   const stats = { added: 0, updated: 0, removed: file.items.length - items.length };
   for (const f of found) {
-    const k = titleKey(f.language, f.title);
-    const existing = items.find((i) => titleKey(i.language, i.title) === k);
+    const existing = items.find((i) => titleKey('x', i.title) === titleKey('x', f.title));
     if (existing) {
       const changed = existing.date !== f.date || existing.platform !== f.platform;
       const urls = new Set(existing.sources.map((s) => s.url));
@@ -142,7 +148,7 @@ async function main() {
         const p = parseHeadline(it.title, it.pub, code);
         if (p && p.date >= FROM && p.date <= TO) hits.push({ ...p, pub: it.pub, link: it.link, source: it.source });
       }
-      await new Promise((r) => setTimeout(r, 1200));
+      await new Promise((r) => setTimeout(r, 2500));
     }
   }
   console.log(`Read ${fetched} headlines, ${hits.length} usable.`);
