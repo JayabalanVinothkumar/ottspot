@@ -209,3 +209,22 @@ export async function discoverDigital(lang: string, from: string, to: string, ma
   }
   return out;
 }
+
+/** Movies in one original language first released between two dates (TMDB primary release date). */
+export async function discoverRecent(lang: string, from: string, to: string, maxPages = 3): Promise<DiscoverMovie[]> {
+  const out: DiscoverMovie[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const data = await tmdb<{ results: DiscoverMovie[]; total_pages: number }>('/discover/movie', {
+      with_original_language: lang,
+      'primary_release_date.gte': from,
+      'primary_release_date.lte': to,
+      include_adult: 'false',
+      sort_by: 'popularity.desc',
+      language: 'en-US',
+      page: String(page)
+    });
+    out.push(...data.results);
+    if (page >= data.total_pages) break;
+  }
+  return out;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { CAL_LANGUAGES, calendarRange, groupByWeek, loadCalendar, mergeManual, type CalEntry } from '../lib/ottCalendar';
+import { CAL_LANGUAGES, RECENT_DAYS, calendarRange, groupByWeek, loadCalendar, mergeManual, withoutManual, type AwaitEntry, type CalEntry } from '../lib/ottCalendar';
+import { webSearchUrl } from '../lib/links';
 import { describeError } from '../lib/errors';
 import { countryName } from '../lib/providers';
 import { formatChecked, formatDate, todayISO } from '../lib/release';
@@ -18,6 +19,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
   })();
   const lang = CAL_LANGUAGES.some((l) => l.code === routeLang) ? routeLang! : CAL_LANGUAGES.some((l) => l.code === stored) ? stored : 'ta';
   const [entries, setEntries] = useState<CalEntry[] | null>(null);
+  const [awaiting, setAwaiting] = useState<AwaitEntry[]>([]);
   const [checkedAt, setCheckedAt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
@@ -36,12 +38,13 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
       });
       if (my !== seq.current) return;
       setEntries(r.entries);
+      setAwaiting(r.awaiting ?? []);
       setCheckedAt(r.checkedAt);
       if (r.stale) setError('Could not refresh. Showing the last saved calendar.');
     } catch (e) {
       if (my === seq.current) {
         setError(describeError(e));
-        setEntries([]);
+        setEntries(null);
       }
     } finally {
       if (my === seq.current) setProgress(null);
@@ -84,7 +87,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
       </p>
 
       {error && <div className="notice warn">{error}</div>}
-      {!entries && (
+      {!entries && !error && (
         <>
           <Spinner />
           {progress && <p className="faint" style={{ textAlign: 'center' }}>{progress}</p>}
@@ -93,6 +96,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
 
       {entries && (
         <>
+          <Awaiting list={withoutManual(awaiting)} />
           {weeks.map((w) => (
             <section key={w.start}>
               <div className="section-title spread" style={{ color: w.current ? 'var(--text)' : undefined }}>
@@ -142,5 +146,38 @@ function CalRow({ e, today }: { e: CalEntry; today: string }) {
       </div>
       <Icon.chevron className="chev" />
     </a>
+  );
+}
+
+function Awaiting({ list }: { list: AwaitEntry[] }) {
+  if (!list.length) return null;
+  return (
+    <details className="glass card more" style={{ marginTop: 4 }}>
+      <summary>
+        <span>
+          Waiting for an OTT date <span className="pill" style={{ marginLeft: 6 }}>{list.length}</span>
+        </span>
+        <Icon.down className="chev" />
+      </summary>
+      <p className="faint" style={{ margin: '6px 0 4px' }}>
+        Released in the last {Math.round(RECENT_DAYS / 7)} weeks, not streaming in India yet, and no OTT date in our data. News sites often report dates first: search, then open the movie to add the date you found.
+      </p>
+      {list.map((a) => (
+        <div key={a.id} className="offer">
+          <a href={href.movie(a.id)} style={{ flex: 'none' }}>
+            <Poster path={a.poster} size="w92" className="thumb" alt="" />
+          </a>
+          <a href={href.movie(a.id)} style={{ textDecoration: 'none', minWidth: 0 }}>
+            <div className="name">{a.title}</div>
+            <div className="faint">
+              {a.releasedIn ? 'In theatres in India' : 'Released'} {formatDate(a.released)}
+            </div>
+          </a>
+          <a className="btn small" href={webSearchUrl(a.title, a.released.slice(0, 4))} target="_blank" rel="noreferrer">
+            Search
+          </a>
+        </div>
+      ))}
+    </details>
   );
 }

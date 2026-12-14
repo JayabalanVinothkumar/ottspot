@@ -70,3 +70,17 @@ describe('picking the date to show', () => {
     expect(entryFromMovie(m, '2026-11-30', '2027-02-12')?.streamingIn).toEqual(['Netflix']);
   });
 });
+
+describe('waiting for an OTT date', () => {
+  it('lists a recent theatrical release with no digital date and no Indian streaming', async () => {
+    const { awaitingFromMovie } = await import('./ottCalendar');
+    const m = movie([{ c: 'IN', type: 3, d: '2026-11-20' }]);
+    expect(awaitingFromMovie(m, '2026-11-30', '2027-02-12', '2026-12-14')).toEqual({ id: 7, title: 'Fixture', poster: null, released: '2026-11-20', releasedIn: 'IN' });
+    const dated = movie([{ c: 'IN', type: 3, d: '2026-11-20' }, { c: 'IN', type: 4, d: '2026-12-18' }]);
+    expect(awaitingFromMovie(dated, '2026-11-30', '2027-02-12', '2026-12-14')).toBeNull();
+    const streaming = movie([{ c: 'IN', type: 3, d: '2026-11-20' }], { IN: { flatrate: [{ provider_id: 8, provider_name: 'Netflix', logo_path: null }] } });
+    expect(awaitingFromMovie(streaming, '2026-11-30', '2027-02-12', '2026-12-14')).toBeNull();
+    const future = movie([{ c: 'IN', type: 3, d: '2027-01-10' }]);
+    expect(awaitingFromMovie(future, '2026-11-30', '2027-02-12', '2026-12-14')).toBeNull();
+  });
+});

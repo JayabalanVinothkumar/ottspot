@@ -1,11 +1,11 @@
 // Weekly OTT release calendar for one language.
 // Dates come only from TMDB digital releases (type 4) or from dates you saved yourself.
 
-import { discoverDigital, getMovie, type MovieDetails } from './tmdb';
+import { discoverDigital, discoverRecent, getMovie, type MovieDetails } from './tmdb';
 import { readCache, writeCache } from './cache';
-import { compareCountries, buildAvailability } from './providers';
-import { day, TYPE_DIGITAL } from './release';
-import { allManualDates } from './watchlist';
+import { compareCountries, buildAvailability, isStreamingIn } from './providers';
+import { day, theatricalRelease, TYPE_DIGITAL } from './release';
+import { allManualDates, getManualDate } from './watchlist';
 
 export const CAL_LANGUAGES = [
   { code: 'ta', name: 'Tamil' },
@@ -16,6 +16,7 @@ export const CAL_LANGUAGES = [
 
 export const DAYS_BACK = 14;
 export const DAYS_AHEAD = 60;
+export const RECENT_DAYS = 70; // theatrical releases this recent can still be waiting for OTT
 
 export interface CalEntry {
   id: number;
@@ -148,12 +149,34 @@ export function mergeManual(entries: CalEntry[], lang: string, from: string, to:
   return out;
 }
 
+// ---------- Waiting for an OTT date ----------
+
+export interface AwaitEntry {
+  id: number;
+  title: string;
+  poster: string | null;
+  released: string; // India's theatrical date, else TMDB's first release date
+  releasedIn: string | null; // 'IN' when it is India's theatrical date
+}
+
+/** A recent release that is not streaming in India and has no digital date in the window. */
+export function awaitingFromMovie(movie: MovieDetails, from: string, to: string, today: string): AwaitEntry | null {
+  const results = movie['watch/providers']?.results;
+  if (isStreamingIn(results, 'IN')) return null;
+  if (pickDigitalDate(movie, from, to)) return null;
+  const t = theatricalRelease(movie, 'IN');
+  const released = t?.date ?? movie.release_date;
+  if (!released || released > today) return null; // not out yet
+  return { id: movie.id, title: movie.title, poster: movie.poster_path, released, releasedIn: t ? 'IN' : null };
+}
+
 // ---------- Loading ----------
 
 const CAL_TTL = 6 * 60 * 60 * 1000;
 
 export interface CalendarResult {
   entries: CalEntry[]; // TMDB entries only; your own dates are merged when shown
+  awaiting: AwaitEntry[];
   checkedAt: number;
   stale: boolean;
 }
@@ -164,14 +187,19 @@ export async function loadCalendar(
   opts: { force?: boolean; onProgress?: (done: number, total: number) => void } = {}
 ): Promise<CalendarResult> {
   const { from, to } = calendarRange(today);
-  const key = `ottcal:${lang}:${today}`;
-  const cached = await readCache<CalEntry[]>(key, CAL_TTL);
-  if (cached?.fresh && !opts.force) return { entries: cached.value, checkedAt: cached.savedAt, stale: false };
+  const key = `ottcal2:${lang}:${today}`;
+  const cached = await readCache<{ entries: CalEntry[]; awaiting: AwaitEntry[] }>(key, CAL_TTL);
+  if (cached?.fresh && !opts.force) return { ...cached.value, checkedAt: cached.savedAt, stale: false };
 
   try {
-    const found = await discoverDigital(lang, from, to);
-    const unique = [...new Map(found.map((m) => [m.id, m])).values()];
+    const [dated, recent] = await Promise.all([
+      discoverDigital(lang, from, to),
+      discoverRecent(lang, addDays(today, -RECENT_DAYS), today)
+    ]);
+    const recentIds = new Set(recent.map((m) => m.id));
+    const unique = [...new Map([...dated, ...recent].map((m) => [m.id, m])).values()];
     const entries: CalEntry[] = [];
+    const awaiting: AwaitEntry[] = [];
     let done = 0;
     opts.onProgress?.(0, unique.length);
     // Look up each movie's release dates (4 at a time, reusing the movie cache).
@@ -183,6 +211,10 @@ export async function loadCalendar(
           const { movie } = await getMovie(m.id);
           const e = entryFromMovie(movie, from, to);
           if (e) entries.push(e);
+          else if (recentIds.has(movie.id)) {
+            const a = awaitingFromMovie(movie, from, to, today);
+            if (a) awaiting.push(a);
+          }
         } catch {
           /* skip a movie that fails; the rest still load */
         }
@@ -190,10 +222,16 @@ export async function loadCalendar(
       }
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
-    const checkedAt = await writeCache(key, entries);
-    return { entries, checkedAt, stale: false };
+    awaiting.sort((a, b) => b.released.localeCompare(a.released));
+    const checkedAt = await writeCache(key, { entries, awaiting });
+    return { entries, awaiting, checkedAt, stale: false };
   } catch (e) {
-    if (cached) return { entries: cached.value, checkedAt: cached.savedAt, stale: true };
+    if (cached) return { ...cached.value, checkedAt: cached.savedAt, stale: true };
     throw e;
   }
+}
+
+/** Waiting list without movies you've already given a date in India or Germany. */
+export function withoutManual(list: AwaitEntry[]): AwaitEntry[] {
+  return list.filter((a) => !getManualDate(a.id, 'IN') && !getManualDate(a.id, 'DE'));
 }
