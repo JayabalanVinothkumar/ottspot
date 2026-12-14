@@ -1,0 +1,45 @@
+name: Collect OTT news dates
+
+# Mondays and Thursdays at 06:23 UTC (07:23 in Berlin in winter, 08:23 in summer), or by hand from the Actions tab.
+on:
+  schedule:
+    - cron: '23 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ott-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read headlines and update the dates file
+        id: collect
+        run: node scripts/collect-ott-news.mjs
+      - name: Check the dates file
+        run: node scripts/validate-ott-news.mjs
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.collect.outputs.summary }}
+        run: |
+          if git diff --quiet -- public/data/ott-news.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ott-news.json
+          git commit -m "OTT news dates: $(date -u +%F) (${SUMMARY})"
+          git push
+          # Pushes made with the workflow token don't start other workflows, so start the deploy directly.
+          gh workflow run deploy.yml --ref main
