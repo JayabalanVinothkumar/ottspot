@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CAL_LANGUAGES, RECENT_DAYS, calendarRange, groupByWeek, loadCalendar, mergeManual, withoutManual, type AwaitEntry, type CalEntry } from '../lib/ottCalendar';
+import { CAL_LANGUAGES, DAYS_AHEAD, DAYS_BACK, MAX_DAYS, RECENT_DAYS, STEP_DAYS, calendarRange, groupByWeek, loadCalendar, mergeManual, withoutManual, type AwaitEntry, type CalEntry } from '../lib/ottCalendar';
 import { webSearchUrl } from '../lib/links';
 import { describeError } from '../lib/errors';
 import { countryName } from '../lib/providers';
@@ -23,17 +23,22 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
   const [checkedAt, setCheckedAt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
+  const [back, setBack] = useState(DAYS_BACK);
+  const [ahead, setAhead] = useState(DAYS_AHEAD);
+  const [extending, setExtending] = useState<'earlier' | 'later' | null>(null);
   const seq = useRef(0);
   const today = todayISO();
-  const { from, to } = calendarRange(today);
+  const { from, to } = calendarRange(today, back, ahead);
 
-  const load = async (force = false) => {
+  const load = async (force = false, range = { back, ahead }, keep = false) => {
     const my = ++seq.current;
     setError(null);
-    if (force || !entries) setEntries(null);
+    if (!keep) setEntries(null);
     try {
       const r = await loadCalendar(lang, today, {
         force,
+        back: range.back,
+        ahead: range.ahead,
         onProgress: (d, t) => my === seq.current && setProgress(t ? `Checking release dates… ${d} of ${t}` : null)
       });
       if (my !== seq.current) return;
@@ -47,8 +52,19 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
         setEntries(null);
       }
     } finally {
-      if (my === seq.current) setProgress(null);
+      if (my === seq.current) {
+        setProgress(null);
+        setExtending(null);
+      }
     }
+  };
+
+  const extend = (dir: 'earlier' | 'later') => {
+    const range = dir === 'earlier' ? { back: Math.min(MAX_DAYS, back + STEP_DAYS), ahead } : { back, ahead: Math.min(MAX_DAYS, ahead + STEP_DAYS) };
+    setBack(range.back);
+    setAhead(range.ahead);
+    setExtending(dir);
+    load(false, range, true);
   };
 
   useEffect(() => {
@@ -58,7 +74,9 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
       /* ignore */
     }
     setEntries(null);
-    load();
+    setBack(DAYS_BACK);
+    setAhead(DAYS_AHEAD);
+    load(false, { back: DAYS_BACK, ahead: DAYS_AHEAD });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
@@ -70,7 +88,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
     <>
       <div className="spread">
         <h1 className="screen-title">OTT calendar</h1>
-        <button className="btn small" onClick={() => load(true)} disabled={!!progress}>
+        <button className="btn small" onClick={() => load(true, { back, ahead }, true)} disabled={!!progress}>
           <Icon.refresh /> {progress ? 'Checking…' : 'Refresh'}
         </button>
       </div>
@@ -97,6 +115,11 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
       {entries && (
         <>
           <Awaiting list={withoutManual(awaiting)} />
+          {back < MAX_DAYS && (
+            <button className="btn block ghost" style={{ marginTop: 8 }} onClick={() => extend('earlier')} disabled={!!extending}>
+              {extending === 'earlier' ? (progress ?? 'Loading…') : `Show ${STEP_DAYS / 7} earlier weeks`}
+            </button>
+          )}
           {weeks.map((w) => (
             <section key={w.start}>
               <div className="section-title spread" style={{ color: w.current ? 'var(--text)' : undefined }}>
@@ -114,6 +137,11 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
               </div>
             </section>
           ))}
+          {ahead < MAX_DAYS && (
+            <button className="btn block ghost" style={{ marginTop: 14 }} onClick={() => extend('later')} disabled={!!extending}>
+              {extending === 'later' ? (progress ?? 'Loading…') : `Show ${STEP_DAYS / 7} later weeks`}
+            </button>
+          )}
           <p className="faint" style={{ margin: '16px 6px 0' }}>
             {total} {total === 1 ? 'release' : 'releases'} · checked {checkedAt ? formatChecked(checkedAt) : 'Unknown'}. Dates come from TMDB's digital release data, which is often incomplete for Indian films. Missing movies may still be announced elsewhere; open a movie to add a date you found.
           </p>

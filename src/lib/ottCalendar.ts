@@ -59,8 +59,11 @@ export function weekStart(isoDate: string): string {
   return iso(d);
 }
 
-export function calendarRange(today: string): { from: string; to: string } {
-  return { from: addDays(today, -DAYS_BACK), to: addDays(today, DAYS_AHEAD) };
+export const STEP_DAYS = 28; // each "earlier" / "later" tap adds four weeks
+export const MAX_DAYS = 365; // furthest the calendar goes in either direction
+
+export function calendarRange(today: string, back = DAYS_BACK, ahead = DAYS_AHEAD): { from: string; to: string } {
+  return { from: addDays(today, -back), to: addDays(today, ahead) };
 }
 
 // ---------- Picking the date to show for one movie ----------
@@ -184,16 +187,20 @@ export interface CalendarResult {
 export async function loadCalendar(
   lang: string,
   today: string,
-  opts: { force?: boolean; onProgress?: (done: number, total: number) => void } = {}
+  opts: { force?: boolean; back?: number; ahead?: number; onProgress?: (done: number, total: number) => void } = {}
 ): Promise<CalendarResult> {
-  const { from, to } = calendarRange(today);
-  const key = `ottcal2:${lang}:${today}`;
+  const back = opts.back ?? DAYS_BACK;
+  const ahead = opts.ahead ?? DAYS_AHEAD;
+  const { from, to } = calendarRange(today, back, ahead);
+  const key = `ottcal2:${lang}:${today}:${back}:${ahead}`;
+  // Wider ranges have more results, so read more pages (20 movies each), up to 10.
+  const pages = Math.min(10, 3 + Math.ceil((back + ahead) / 30));
   const cached = await readCache<{ entries: CalEntry[]; awaiting: AwaitEntry[] }>(key, CAL_TTL);
   if (cached?.fresh && !opts.force) return { ...cached.value, checkedAt: cached.savedAt, stale: false };
 
   try {
     const [dated, recent] = await Promise.all([
-      discoverDigital(lang, from, to),
+      discoverDigital(lang, from, to, pages),
       discoverRecent(lang, addDays(today, -RECENT_DAYS), today)
     ]);
     const recentIds = new Set(recent.map((m) => m.id));
