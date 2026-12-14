@@ -7,6 +7,7 @@ import { formatChecked, formatDate, theatricalRelease, todayISO, upcomingDigital
 import { openUrl, tmdbWatchPage, webSearchUrl } from '../lib/links';
 import { addToWatchlist, getManualDate, isWatched, markSeen, removeFromWatchlist, setManualDate } from '../lib/watchlist';
 import { pushRecent } from '../lib/recent';
+import { loadNews, newsForMovie, type NewsItem } from '../lib/news';
 import { goBack, href } from '../lib/router';
 import { Credit, Icon, Poster, Spinner, languageName } from '../components/ui';
 
@@ -189,19 +190,51 @@ function ImdbBadge({ imdbId }: { imdbId: string | null }) {
 function OttStatus({ movie, year }: { movie: MovieDetails; year: string }) {
   const results = movie['watch/providers']?.results;
   const today = todayISO();
+  const [news, setNews] = useState<NewsItem[]>([]);
+  useEffect(() => {
+    let alive = true;
+    loadNews().then((f) => alive && setNews(newsForMovie(f, movie)));
+    return () => {
+      alive = false;
+    };
+  }, [movie]);
   const pending = HOME.filter((c) => !isStreamingIn(results, c));
   if (!pending.length) return null;
   return (
     <>
       <div className="section-title">OTT release</div>
       {pending.map((c) => (
-        <OttCountry key={c} movie={movie} country={c} today={today} year={year} />
+        <OttCountry key={c} movie={movie} country={c} today={today} year={year} news={news.filter((n) => (n.country ?? 'IN') === c && n.date >= today)} />
       ))}
     </>
   );
 }
 
-function OttCountry({ movie, country, today, year }: { movie: MovieDetails; country: string; today: string; year: string }) {
+function NewsReports({ items }: { items: NewsItem[] }) {
+  return (
+    <div className="stack" style={{ marginTop: 8 }}>
+      {items.map((n) => (
+        <div key={n.id} className="kv" style={{ borderTop: 0, alignItems: 'flex-start' }}>
+          <span className="muted">{n.status === 'official' ? 'Officially announced' : 'Reported in news'}</span>
+          <span style={{ textAlign: 'right' }}>
+            <span className="pill amber">{formatDate(n.date)}</span>
+            <div className="faint" style={{ marginTop: 4 }}>Platform: {n.platform}</div>
+            <div className="faint">
+              {n.sources.map((s, i) => (
+                <span key={s.url}>
+                  {i > 0 && ' · '}
+                  <a href={s.url} target="_blank" rel="noreferrer">{s.name} ↗</a>
+                </span>
+              ))}
+            </div>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OttCountry({ movie, country, today, year, news }: { movie: MovieDetails; country: string; today: string; year: string; news: NewsItem[] }) {
   const digital = upcomingDigitalRelease(movie, country, today);
   const [manual, setManual] = useState(() => getManualDate(movie.id, country));
   const [editing, setEditing] = useState(false);
@@ -231,15 +264,16 @@ function OttCountry({ movie, country, today, year }: { movie: MovieDetails; coun
         <strong>{countryName(country)}</strong>
         <span className="pill">Not streaming yet</span>
       </div>
+      {news.length > 0 && <NewsReports items={news} />}
       {digital ? (
         <div className="kv" style={{ borderTop: 0 }}>
-          <span className="muted">Announced OTT date</span>
+          <span className="muted">Announced OTT date (TMDB)</span>
           <span style={{ textAlign: 'right' }}>
             <span className="pill amber">{formatDate(digital.date)}</span>
             <div className="faint" style={{ marginTop: 4 }}>{digital.note ? `Platform: ${digital.note}` : 'Platform: Unknown'}</div>
           </span>
         </div>
-      ) : (
+      ) : news.length > 0 ? null : (
         <>
           <p className="muted" style={{ margin: '8px 0 10px' }}>No OTT date announced in our data.</p>
           <a className="btn small" href={webSearchUrl(movie.title, year)} target="_blank" rel="noreferrer">

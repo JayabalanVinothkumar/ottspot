@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check:keys": "node scripts/check-no-keys.mjs"
+    "check:keys": "node scripts/check-no-keys.mjs",
+    "check:news": "node scripts/validate-ott-news.mjs"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",

@@ -6,6 +6,7 @@ import { readCache, writeCache } from './cache';
 import { compareCountries, buildAvailability, isStreamingIn } from './providers';
 import { day, theatricalRelease, TYPE_DIGITAL } from './release';
 import { allManualDates, getManualDate } from './watchlist';
+import { loadNews, resolveNews, type NewsItem, type ResolvedNews } from './news';
 
 export const CAL_LANGUAGES = [
   { code: 'ta', name: 'Tamil' },
@@ -28,6 +29,8 @@ export interface CalEntry {
   streamingIn: string[]; // services streaming it in India now (free, ads or subscription)
   mine: boolean; // date added by you
   sourceUrl?: string;
+  tmdb?: boolean; // date comes from TMDB
+  news?: NewsItem[]; // reports of this date from platforms or news sites
 }
 
 export interface CalWeek {
@@ -105,8 +108,44 @@ export function entryFromMovie(movie: MovieDetails, from: string, to: string): C
     country: pick.country,
     note: pick.note,
     streamingIn: streamingInIndia(movie),
-    mine: false
+    mine: false,
+    tmdb: true
   };
+}
+
+/**
+ * Adds news-reported dates. A report with the same movie and date as a TMDB entry is attached to it;
+ * any other report becomes its own entry, so differing dates are shown side by side.
+ * Movies with a report leave the "waiting" list.
+ */
+export function mergeNews(entries: CalEntry[], awaiting: AwaitEntry[], news: ResolvedNews[], from: string, to: string): { entries: CalEntry[]; awaiting: AwaitEntry[] } {
+  const out = entries.map((e) => ({ ...e }));
+  const reported = new Set<number>();
+  for (const n of news) {
+    if (n.date < from || n.date > to) continue;
+    const country = n.country ?? 'IN';
+    if (n.movieId) reported.add(n.movieId);
+    const same = out.find(
+      (e) => !e.mine && e.date === n.date && (n.movieId ? e.id === n.movieId : e.id <= 0 && e.title === n.title)
+    );
+    if (same) {
+      same.news = [...(same.news ?? []), n];
+      continue;
+    }
+    out.push({
+      id: n.movieId ?? 0,
+      title: n.title,
+      poster: n.poster,
+      date: n.date,
+      country,
+      note: null,
+      streamingIn: [],
+      mine: false,
+      tmdb: false,
+      news: [n]
+    });
+  }
+  return { entries: out, awaiting: awaiting.filter((a) => !reported.has(a.id)) };
 }
 
 /** Group entries into Monday-to-Sunday weeks covering the whole range, oldest first. */
@@ -192,7 +231,8 @@ export async function loadCalendar(
   const back = opts.back ?? DAYS_BACK;
   const ahead = opts.ahead ?? DAYS_AHEAD;
   const { from, to } = calendarRange(today, back, ahead);
-  const key = `ottcal2:${lang}:${today}:${back}:${ahead}`;
+  const newsFile = await loadNews();
+  const key = `ottcal3:${lang}:${today}:${back}:${ahead}:${newsFile.updatedAt ?? 'none'}`;
   // Wider ranges have more results, so read more pages (20 movies each), up to 10.
   const pages = Math.min(10, 3 + Math.ceil((back + ahead) / 30));
   const cached = await readCache<{ entries: CalEntry[]; awaiting: AwaitEntry[] }>(key, CAL_TTL);
@@ -230,8 +270,12 @@ export async function loadCalendar(
     };
     await Promise.all([worker(), worker(), worker(), worker()]);
     awaiting.sort((a, b) => b.released.localeCompare(a.released));
-    const checkedAt = await writeCache(key, { entries, awaiting });
-    return { entries, awaiting, checkedAt, stale: false };
+    const langNews = newsFile.items.filter((n) => n.language === lang && n.date >= from && n.date <= to);
+    const resolved: ResolvedNews[] = [];
+    for (const n of langNews) resolved.push(await resolveNews(n));
+    const merged = mergeNews(entries, awaiting, resolved, from, to);
+    const checkedAt = await writeCache(key, merged);
+    return { ...merged, checkedAt, stale: false };
   } catch (e) {
     if (cached) return { ...cached.value, checkedAt: cached.savedAt, stale: true };
     throw e;

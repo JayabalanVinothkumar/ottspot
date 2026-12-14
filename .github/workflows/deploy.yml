@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Check the news OTT dates file
+        run: npm run check:news
       - name: Build
         run: npm run build
         env:

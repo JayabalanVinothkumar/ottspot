@@ -84,3 +84,47 @@ describe('waiting for an OTT date', () => {
     expect(awaitingFromMovie(future, '2026-11-30', '2027-02-12', '2026-12-14')).toBeNull();
   });
 });
+
+describe('news dates', () => {
+  const base = { language: 'te', status: 'reported' as const, sources: [{ name: 'Site', url: 'https://example.org/a' }], checkedAt: '2026-12-14', platform: 'Netflix' };
+  const tm = (id: number, date: string): CalEntry => ({ id, title: `M${id}`, poster: null, date, country: 'IN', note: null, streamingIn: [], mine: false, tmdb: true });
+
+  it('attaches a report to the TMDB entry with the same movie and date', async () => {
+    const { mergeNews } = await import('./ottCalendar');
+    const r = mergeNews([tm(1, '2026-12-18')], [], [{ ...base, id: 'a', title: 'M1', date: '2026-12-18', movieId: 1, poster: null }], '2026-11-30', '2027-02-12');
+    expect(r.entries).toHaveLength(1);
+    expect(r.entries[0].news?.[0].id).toBe('a');
+  });
+
+  it('keeps both when TMDB and the report disagree, and adds unmatched reports', async () => {
+    const { mergeNews } = await import('./ottCalendar');
+    const r = mergeNews(
+      [tm(1, '2026-12-25')],
+      [{ id: 2, title: 'Waiting', poster: null, released: '2026-11-20', releasedIn: 'IN' }],
+      [
+        { ...base, id: 'a', title: 'M1', date: '2026-12-18', movieId: 1, poster: null },
+        { ...base, id: 'b', title: 'Waiting', date: '2026-12-18', movieId: 2, poster: null },
+        { ...base, id: 'c', title: 'Unknown film', date: '2026-12-19', movieId: null, poster: null },
+        { ...base, id: 'd', title: 'Too late', date: '2027-06-01', movieId: 9, poster: null }
+      ],
+      '2026-11-30',
+      '2027-02-12'
+    );
+    expect(r.entries.map((e) => `${e.id}@${e.date}`).sort()).toEqual(['0@2026-12-19', '1@2026-12-18', '1@2026-12-25', '2@2026-12-18']);
+    expect(r.awaiting).toEqual([]);
+  });
+
+  it('matches news to a movie by id, or by title and language', async () => {
+    const { newsForMovie } = await import('./news');
+    const file = {
+      updatedAt: '2026-12-14T08:00:00Z',
+      items: [
+        { ...base, id: 'x', title: 'Aakasamlo Oka Tara', date: '2026-12-18' },
+        { ...base, id: 'y', title: 'Other', date: '2026-12-20', tmdbId: 55 }
+      ]
+    };
+    const m = { id: 1, title: 'Aakasam Lo Oka Tara', original_title: 'Aakasamlo Oka Tara', original_language: 'te' };
+    expect(newsForMovie(file, m).map((n) => n.id)).toEqual(['x']);
+    expect(newsForMovie(file, { ...m, id: 55, title: 'Z', original_title: 'Z' }).map((n) => n.id)).toEqual(['y']);
+  });
+});

@@ -82,6 +82,12 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
 
   const weeks = entries ? groupByWeek(mergeManual(entries, lang, from, to), from, to, today) : [];
   const total = weeks.reduce((n, w) => n + w.entries.length, 0);
+  // Movies listed on more than one date (for example TMDB and a news report disagree).
+  const differing = (() => {
+    const dates = new Map<number, Set<string>>();
+    for (const w of weeks) for (const e of w.entries) if (e.id > 0) dates.set(e.id, (dates.get(e.id) ?? new Set()).add(e.date));
+    return new Set([...dates].filter(([, d]) => d.size > 1).map(([id]) => id));
+  })();
   const langName = CAL_LANGUAGES.find((l) => l.code === lang)?.name ?? lang;
 
   return (
@@ -132,7 +138,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
                 {w.entries.length === 0 ? (
                   <div className="faint" style={{ padding: '10px 12px' }}>No OTT release in our data this week.</div>
                 ) : (
-                  w.entries.map((e) => <CalRow key={`${e.id}-${e.country}-${e.mine}`} e={e} today={today} />)
+                  w.entries.map((e) => <CalRow key={`${e.id}-${e.title}-${e.date}-${e.country}-${e.mine}`} e={e} today={today} differs={differing.has(e.id)} />)
                 )}
               </div>
             </section>
@@ -143,7 +149,7 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
             </button>
           )}
           <p className="faint" style={{ margin: '16px 6px 0' }}>
-            {total} {total === 1 ? 'release' : 'releases'} · checked {checkedAt ? formatChecked(checkedAt) : 'Unknown'}. Dates come from TMDB's digital release data, which is often incomplete for Indian films. Missing movies may still be announced elsewhere; open a movie to add a date you found.
+            {total} {total === 1 ? 'release' : 'releases'} · checked {checkedAt ? formatChecked(checkedAt) : 'Unknown'}. Dates come from TMDB, from platform announcements and news reports collected twice a week (labelled, with sources), and from dates you added. News dates can change; check the source.
           </p>
         </>
       )}
@@ -151,10 +157,14 @@ export function OttScreen({ lang: routeLang }: { lang?: string }) {
   );
 }
 
-function CalRow({ e, today }: { e: CalEntry; today: string }) {
+function CalRow({ e, today, differs }: { e: CalEntry; today: string; differs: boolean }) {
   const past = e.date < today;
-  return (
-    <a className="item" href={href.movie(e.id)}>
+  const news = e.news ?? [];
+  const official = news.some((n) => n.status === 'official');
+  const platform = news[0]?.platform ?? e.note;
+  const sources = news.flatMap((n) => n.sources).filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i);
+  const body = (
+    <>
       <Poster path={e.poster} size="w92" className="thumb" alt="" />
       <div style={{ minWidth: 0 }}>
         <div className="title">{e.title}</div>
@@ -165,15 +175,38 @@ function CalRow({ e, today }: { e: CalEntry; today: string }) {
           {e.mine && <span className="pill">added by me</span>}
           {e.streamingIn.length > 0 ? (
             <span className="pill green">Streaming in India: {e.streamingIn.slice(0, 2).join(', ')}</span>
-          ) : e.note ? (
-            <span className={`pill ${past ? '' : 'amber'}`}>{e.note}</span>
+          ) : platform ? (
+            <span className={`pill ${past ? '' : 'amber'}`}>{platform}</span>
           ) : (
             !e.mine && <span className="pill">Platform: Unknown</span>
           )}
+          {news.length > 0 && <span className="pill">{official ? 'Officially announced' : 'From news'}{e.tmdb ? ' + TMDB' : ''}</span>}
+          {news.length === 0 && e.tmdb && <span className="pill">TMDB</span>}
+          {differs && <span className="pill red">Sources give different dates</span>}
         </div>
       </div>
-      <Icon.chevron className="chev" />
-    </a>
+    </>
+  );
+  return (
+    <div>
+      {e.id > 0 ? (
+        <a className="item" href={href.movie(e.id)}>
+          {body}
+          <Icon.chevron className="chev" />
+        </a>
+      ) : (
+        <div className="item">{body}</div>
+      )}
+      {sources.length > 0 && (
+        <div className="faint" style={{ padding: '0 10px 8px 74px', display: 'flex', flexWrap: 'wrap', gap: '2px 10px' }}>
+          {sources.map((s) => (
+            <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
+              {s.name} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
