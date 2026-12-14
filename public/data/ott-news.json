@@ -1,4 +1,241 @@
 {
-  "updatedAt": null,
-  "items": []
+  "updatedAt": "2026-12-14T20:48:30Z",
+  "items": [
+    {
+      "id": "ta-black-gold-sun-nxt",
+      "title": "Black Gold",
+      "language": "ta",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "Sun NXT",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-december-2026-scene-summer-holidays-srimathi-and-more-on-netflix-sonyliv-and-sun-nxt"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "hi-dalimb-zee5",
+      "title": "Dalimb",
+      "language": "hi",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "ZEE5",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Sacnilk",
+          "url": "https://www.sacnilk.com/news/new-ott-releases-this-week-november-30-to-december-6-2026-panchayat-season-5-scene-dalimb-o-saathi-re-and-more"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "te-summer-holidays-sonyliv",
+      "title": "Summer Holidays",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "SonyLIV",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-december-2026-scene-summer-holidays-srimathi-and-more-on-netflix-sonyliv-and-sun-nxt"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-bouma-netflix",
+      "title": "Bouma",
+      "language": "ml",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-10",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "TechnoSports",
+          "url": "https://technosports.co.in/malayalam-ott-releases-week/"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-aaram-sonyliv",
+      "title": "Aaram",
+      "language": "ml",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "SonyLIV",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "TechnoSports",
+          "url": "https://technosports.co.in/malayalam-ott-releases-week/"
+        },
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-this-week-dec-7-13-2026-6-movies-to-watch-on-sonyliv-netflix-and-more"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "te-donga-naa-koduku-netflix",
+      "title": "Donga Naa Koduku",
+      "language": "te",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/telugu/news/2026/donga-naa-koduku-ott-release-date-when-where-to-watch-mouli-tanuj-prashanth-sushmitha-shetty-film-540847.html"
+        },
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "te-itllu-arjuna-jiohotstar",
+      "title": "Itllu Arjuna",
+      "language": "te",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "JioHotstar",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ta-john-doe-netflix",
+      "title": "John Doe",
+      "language": "ta",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Esquire India",
+          "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-law-and-order-manorama-max",
+      "title": "Law & Order",
+      "language": "ml",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Manorama Max",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "TechnoSports",
+          "url": "https://technosports.co.in/malayalam-ott-releases-week/"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "te-ene-repeat-netflix",
+      "title": "ENE Repeat",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-17",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "Pratidin Time",
+          "url": "https://www.pratidintime.com/entertainment/south-ott-releases-this-week-6-tamil-malayalam-and-telugu-movies-and-shows-to-watch-12907460"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "te-aakasamlo-oka-tara-netflix",
+      "title": "Aakasamlo Oka Tara",
+      "language": "te",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "The Week",
+          "url": "https://www.theweek.in/news/entertainment/2026/12/14/aakasamlo-oka-tara-box-office-and-ott-release.html"
+        },
+        {
+          "name": "123telugu",
+          "url": "https://www.123telugu.com/mnews/ott-buzz-aakasamlo-oka-tara-to-stream-on-netflix-from-december-18-hk.html"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/telugu/movies/aakasamlo-oka-tara/ott.html"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "id": "ml-melcow-pondicherry-jiohotstar",
+      "title": "Melcow Pondicherry",
+      "language": "ml",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "JioHotstar",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/malayalam/news/2026/melcow-pondicherry-ott-release-date-when-where-to-watch-arjun-ashokan-balu-varghese-film-online-540233.html"
+        },
+        {
+          "name": "MediaNews4U",
+          "url": "https://www.medianews4u.com/malayalam-comedy-melcow-pondicherry-to-premiere-on-jiohotstar-on-december-18/"
+        }
+      ],
+      "checkedAt": "2026-12-14"
+    }
+  ]
 }
