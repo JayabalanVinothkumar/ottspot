@@ -8,6 +8,18 @@ export interface ManualDate {
   date: string; // YYYY-MM-DD
   url: string;
   savedAt: number;
+  // Stored so your own dates can also appear in the OTT calendar.
+  title?: string;
+  lang?: string;
+  poster?: string | null;
+}
+
+/** Every date you saved yourself, with the movie and country it belongs to. */
+export function allManualDates(): (ManualDate & { movieId: number; country: string })[] {
+  return Object.entries(readJSON<ManualStore>(MANUAL_KEY, {})).map(([k, v]) => {
+    const [id, country] = k.split(':');
+    return { ...v, movieId: Number(id), country };
+  });
 }
 
 const MANUAL_KEY = 'ottspot.manualDates';

@@ -5,6 +5,7 @@ export type Route =
   | { name: 'movie'; id: number }
   | { name: 'person'; id: number }
   | { name: 'watchlist' }
+  | { name: 'ott'; lang?: string }
   | { name: 'settings' };
 
 export function parseHash(hash: string): Route {
@@ -13,6 +14,7 @@ export function parseHash(hash: string): Route {
   if (parts[0] === 'movie' && id) return { name: 'movie', id };
   if (parts[0] === 'person' && id) return { name: 'person', id };
   if (parts[0] === 'watchlist') return { name: 'watchlist' };
+  if (parts[0] === 'ott') return { name: 'ott', lang: parts[1] || undefined };
   if (parts[0] === 'settings') return { name: 'settings' };
   return { name: 'search' };
 }
@@ -22,6 +24,7 @@ export const href = {
   movie: (id: number) => `#/movie/${id}`,
   person: (id: number) => `#/person/${id}`,
   watchlist: '#/watchlist',
+  ott: (lang?: string) => (lang ? `#/ott/${lang}` : '#/ott'),
   settings: '#/settings'
 };
 

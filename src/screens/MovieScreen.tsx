@@ -212,7 +212,7 @@ function OttCountry({ movie, country, today, year }: { movie: MovieDetails; coun
   const save = () => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return setFormErr('Pick a date.');
     if (url && !/^https?:\/\//i.test(url)) return setFormErr('The source link should start with https://');
-    const v = { date, url: url.trim(), savedAt: Date.now() };
+    const v = { date, url: url.trim(), savedAt: Date.now(), title: movie.title, lang: movie.original_language, poster: movie.poster_path };
     setManualDate(movie.id, country, v);
     setManual(v);
     setEditing(false);

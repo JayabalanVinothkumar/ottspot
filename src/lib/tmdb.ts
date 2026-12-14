@@ -93,7 +93,7 @@ export interface PersonDetails {
 
 // ---------- Core fetch ----------
 
-async function tmdb<T>(path: string, params: Record<string, string> = {}): Promise<T> {
+export async function tmdb<T>(path: string, params: Record<string, string> = {}): Promise<T> {
   const key = loadSettings().tmdbKey;
   if (!key) throw new ApiError('missing-key', 'TMDB');
   if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new ApiError('offline', 'TMDB');
@@ -180,4 +180,32 @@ export async function getPerson(id: number): Promise<PersonDetails> {
 
 export function img(path: string | null | undefined, size: 'w92' | 'w185' | 'w342' | 'w500' | 'w780' | 'w1280'): string | undefined {
   return path ? `${IMG}${size}${path}` : undefined;
+}
+
+export interface DiscoverMovie {
+  id: number;
+  title: string;
+  original_language: string;
+  release_date?: string;
+  poster_path: string | null;
+}
+
+/** Movies in one original language with a digital (type 4) release between two dates in any country. */
+export async function discoverDigital(lang: string, from: string, to: string, maxPages = 5): Promise<DiscoverMovie[]> {
+  const out: DiscoverMovie[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const data = await tmdb<{ results: DiscoverMovie[]; total_pages: number }>('/discover/movie', {
+      with_original_language: lang,
+      with_release_type: '4',
+      'release_date.gte': from,
+      'release_date.lte': to,
+      include_adult: 'false',
+      sort_by: 'popularity.desc',
+      language: 'en-US',
+      page: String(page)
+    });
+    out.push(...data.results);
+    if (page >= data.total_pages) break;
+  }
+  return out;
 }

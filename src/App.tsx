@@ -8,6 +8,7 @@ import { MovieScreen } from './screens/MovieScreen';
 import { PersonScreen } from './screens/PersonScreen';
 import { WatchlistScreen, useWatchlist } from './screens/WatchlistScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
+import { OttScreen } from './screens/OttScreen';
 
 function useSettings() {
   const [s, setS] = useState(loadSettings);
@@ -65,6 +66,7 @@ export default function App() {
         {route.name === 'movie' && <MovieScreen id={route.id} setBackdrop={setBd} />}
         {route.name === 'person' && <PersonScreen id={route.id} />}
         {route.name === 'watchlist' && <WatchlistScreen checking={checking} />}
+        {route.name === 'ott' && <OttScreen lang={route.lang} />}
         {route.name === 'settings' && <SettingsScreen />}
       </main>
 
@@ -77,6 +79,9 @@ export default function App() {
       <nav className="tabbar glass" aria-label="Main">
         <a className={`tab ${route.name === 'search' || route.name === 'movie' || route.name === 'person' ? 'active' : ''}`} href={href.search}>
           <Icon.search /> Search
+        </a>
+        <a className={`tab ${route.name === 'ott' ? 'active' : ''}`} href={href.ott()}>
+          <Icon.calendar /> OTT
         </a>
         <a className={`tab ${route.name === 'watchlist' ? 'active' : ''}`} href={href.watchlist}>
           <Icon.bookmark /> Watchlist
