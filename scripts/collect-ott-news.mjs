@@ -2,6 +2,7 @@
 // Run by .github/workflows/ott-news.yml twice a week. No AI and no API keys: rules in scripts/lib/ottHeadlines.mjs.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseHeadline, slug, titleKey, LANGUAGES } from './lib/ottHeadlines.mjs';
+import { FILMIBEAT_PAGES, parseFilmibeat } from './lib/filmibeat.mjs';
 
 const FILE = 'public/data/ott-news.json';
 const DAY = 864e5;
@@ -152,6 +153,34 @@ async function main() {
     }
   }
   console.log(`Read ${fetched} headlines, ${hits.length} usable.`);
+
+  // FilmiBeat's weekly lists: one structured "OTT Release: platform - date" line per film.
+  let listed = 0;
+  for (const page of FILMIBEAT_PAGES) {
+    try {
+      const res = await fetch(page.url, { headers: { 'user-agent': 'Mozilla/5.0 (ottspot news collector; personal use)' } });
+      if (!res.ok) {
+        console.warn(`  FilmiBeat ${page.language}: HTTP ${res.status}`);
+        continue;
+      }
+      const html = await res.text();
+      const entries = parseFilmibeat(html, now);
+      const inWindow = entries.filter((e) => e.date >= FROM && e.date <= TO);
+      console.log(`  FilmiBeat ${LANGUAGES[page.language]}: ${entries.length} entries, ${inWindow.length} in the window`);
+      if (entries.length === 0) {
+        const at = html.search(/OTT\s+Release/i);
+        console.log(`  (no entries parsed; page excerpt for checking the rules: ${JSON.stringify(html.slice(Math.max(0, at - 1200), at + 300))})`);
+      }
+      for (const e of inWindow) {
+        hits.push({ ...e, language: page.language, languageNamed: false, pub: now, link: page.url, source: 'FilmiBeat' });
+        listed++;
+      }
+    } catch (e) {
+      console.warn(`  FilmiBeat ${page.language}: ${e.message}`);
+    }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  fetched += listed;
   if (fetched === 0) {
     console.error('No headlines could be read; leaving the file unchanged.');
     process.exit(1);
