@@ -138,3 +138,17 @@ describe('matching news to TMDB', () => {
     expect(pickMovie({ title: 'Once More', language: 'ta', year: null }, movies)).toEqual({ movieId: null, poster: null, lang: null });
   });
 });
+
+describe('title variants', () => {
+  it('treats OM, O.M and O.M: Operation Mole as the same film', async () => {
+    const { pickMovie, newsForMovie, titleVariants } = await import('./news');
+    expect(titleVariants('O.M: Operation Mole')).toEqual(['omoperationmole', 'om']);
+    const year = new Date().getFullYear();
+    const om = { id: 9, title: 'O.M: Operation Mole', original_title: 'ஓ.எம்', original_language: 'ta', release_date: `${year}-11-20`, poster_path: null };
+    const old = { id: 3, title: 'Om', original_language: 'hi', release_date: '2003-01-01', poster_path: null };
+    expect(pickMovie({ title: 'OM', language: 'ta', year: null }, [old, om]).movieId).toBe(9);
+    expect(pickMovie({ title: 'OM - Operation Mole', language: 'ta', year: null }, [old, om]).movieId).toBe(9);
+    const file = { updatedAt: null, items: [{ id: 'a', title: 'OM', language: 'ta', date: '2026-12-18', platform: 'Netflix', status: 'reported' as const, sources: [], checkedAt: '' }] };
+    expect(newsForMovie(file, { id: 9, title: 'O.M: Operation Mole', original_title: 'O.M', original_language: 'ta' })).toHaveLength(1);
+  });
+});

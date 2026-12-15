@@ -12,7 +12,11 @@ describe('headline rules', () => {
     ['Aakasamlo Oka Tara Set to Stream on Netflix from December 18, 2026 - Telugu Now', 'te', { title: 'Aakasamlo Oka Tara', date: '2026-12-18', platform: 'Netflix', language: 'te' }],
     ["Dulquer Salmaan's Aakasamlo Oka Tara to stream on Netflix from 18th December - X", 'te', { title: 'Aakasamlo Oka Tara', date: '2026-12-18', platform: 'Netflix', language: 'te' }],
     ['Raathiri OTT Release Date Confirmed – Horror Anthology Premieres on Aha on 27 November - Kerala TV', 'ta', { title: 'Raathiri', date: '2026-11-27', platform: 'Aha', language: 'ta' }],
-    ['Sarvam Maya OTT release: Nivin Pauly film streams on JioHotstar from January 30 - X', 'ml', { title: 'Sarvam Maya', date: '2027-01-30', platform: 'JioHotstar', language: 'ml' }]
+    ['Sarvam Maya OTT release: Nivin Pauly film streams on JioHotstar from January 30 - X', 'ml', { title: 'Sarvam Maya', date: '2027-01-30', platform: 'JioHotstar', language: 'ml' }],
+    ['Dhanush’s OM Eyes December 18 OTT Premiere on Netflix - X', 'ta', { title: 'OM', date: '2026-12-18', platform: 'Netflix' }],
+    ["Dhanush, Mammootty's O.M: Operation Mole expected to stream on Netflix from December 18 - X", 'ta', { title: 'O.M: Operation Mole', date: '2026-12-18', platform: 'Netflix' }],
+    ['Aakasamlo Oka Tara is expected to stream on Netflix from 18 December 2026 - EkSukoon', 'te', { title: 'Aakasamlo Oka Tara', date: '2026-12-18', platform: 'Netflix' }],
+    ['Thudarum to premiere on JioHotstar on May 30 - X', 'ml', { title: 'Thudarum', date: '2027-05-30', platform: 'JioHotstar' }]
   ];
   for (const [h, lang, want] of cases) {
     it(h, () => expect(parseHeadline(h, pub, lang)).toMatchObject(want));
@@ -20,7 +24,6 @@ describe('headline rules', () => {
 
   const rejected = [
     'New OTT Releases This Week in Tamil, Telugu, Hindi, Malayalam In Dec 4th Week - Full List - OneIndia',
-    'Aakasamlo Oka Tara is expected on Netflix from 18 December 2026 - EkSukoon',
     'Panchayat Season 5 to stream on Prime Video from December 3 - X',
     'Donga Naa Koduku OTT Release Date: When And Where To Watch Mouli Tanuj Prashanth And Sushmitha Shetty’s Film - FilmiBeat',
     'Aakasamlo Oka Tara box office collection day 20 - X',

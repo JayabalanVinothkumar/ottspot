@@ -43,7 +43,6 @@ const REJECT = [
   /\bnew (?:movies|films|releases)\b/i,
   /\b(?:top|best)\s+\d+\b|\b\d+\s+(?:new\s+)?(?:movies|films|titles|shows)\b/i,
   /\bseason\s*\d|\bseries\b|\bepisode|\bweb ?show\b|\breality show\b|\bbigg boss\b|\bdocu-?series\b/i,
-  /\b(?:likely|expected|tentative|rumou?r|could|may|might|soon|reportedly in)\b/i,
   /\bfact[\s-]*check\b|\bexplained\b|\bvs\.?\b/i,
   /\bbox office\b|\bcollection\b|\breview\b|\btrailer\b|\bteaser\b/i,
 ];
@@ -94,7 +93,8 @@ export function dateIn(text, published) {
   return unique.length === 1 ? unique[0] : null;
 }
 
-const POSSESSIVE = /^(?:[A-Z][\w.\-]*\s+){0,3}[A-Z][\w.\-]*['’]s\s+(?=\S)/;
+const NAME = "[A-Z][\\w.\\-]*(?:\\s+[A-Z][\\w.\\-]*){0,2}";
+const POSSESSIVE = new RegExp(`^(?:${NAME}(?:,\\s*|\\s+(?:and|&)\\s+)){0,3}${NAME}['’]s\\s+(?=\\S)`);
 const DESCRIPTOR = /^(?:(?:tamil|telugu|malayalam|hindi|kannada|bollywood|tollywood|kollywood|mollywood)\s+)?(?:(?:romantic|action|crime|horror|family|comedy|thriller|drama|mystery|period|sports|political|police|psychological|children['’]s|courtroom|spy|survival|investigative|fantasy)\s+){0,3}(?:comedy|drama|thriller|film|movie|flick|entertainer|actioner|blockbuster|hit)\s+/i;
 
 function cleanTitle(raw) {
@@ -104,6 +104,7 @@ function cleanTitle(raw) {
   t = t.replace(POSSESSIVE, '');
   t = t.replace(DESCRIPTOR, '');
   t = t.replace(/\s+(?:premieres?|streams?|streaming|arrives?|releases?|lands?|debuts?|drops?)\b.*$/i, '');
+  t = t.replace(/\s+(?:is|are|now|reportedly|likely|expected|tentatively|finally|officially)(?:\s+(?:is|are|now|reportedly|likely|expected|tentatively|finally|officially))*$/i, '');
   t = t.replace(/\s+(?:movie|film)$/i, '');
   return t.replace(/^[\s'"‘’“”]+|[\s'"‘’“”,:.\-–]+$/g, '').trim();
 }
@@ -111,7 +112,8 @@ function cleanTitle(raw) {
 const TITLE_PATTERNS = [
   /^(.+?)\s+ott\s+(?:release\s+)?(?:date|release|premiere|debut|streaming|update)\b/i,
   /^(.+?)\s+(?:is\s+)?(?:all\s+)?(?:set|ready|gearing up)\s+(?:to|for)\s+(?:stream|premiere|release|its|digital|ott|arrive|land)\b/i,
-  /^(.+?)\s+(?:to|will)\s+(?:stream|premiere|arrive|land|release|debut|drop)\b/i,
+  /^(.+?)\s+(?:to|will)\s+(?:stream|premiere|arrive|land|release|debut|drop|hit)\b/i,
+  /^(.+?)\s+(?:eyes|gets|locks|fixes|confirms|bags|finalises|finalizes|lands|heads to|set for|gearing up for)\s+(?:an?\s+|its\s+)?(?:\w+\s+\d|\d|ott|digital|netflix|prime|jio|zee|sony|sun|aha|streaming|premiere|release)/i,
   /^(.+?)\s+(?:streams|premieres|arrives|lands|drops|debuts)\s+(?:on|from)\b/i,
   /^(.+?)\s+(?:now\s+)?(?:streaming|premiering)\s+(?:on|from)\b/i,
   /^(.+?)\s+(?:on|lands on|heads to|coming to)\s+(?:netflix|prime video|amazon prime|jio\s*hotstar|zee\s*5|sony\s*liv|sun\s*nxt|aha|etv win|manorama max)\b/i
