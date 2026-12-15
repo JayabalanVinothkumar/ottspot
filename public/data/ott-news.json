@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:40:00Z",
+  "updatedAt": "2026-12-15T06:29:03Z",
   "items": [
     {
       "id": "ml-the-man-with-the-bag-prime-video",
@@ -33,9 +33,13 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-december-2026-scene-summer-holidays-srimathi-and-more-on-netflix-sonyliv-and-sun-nxt"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "ml-bolagolam-manorama-max",
@@ -74,6 +78,24 @@
       "checkedAt": "2026-12-14"
     },
     {
+      "id": "ta-mookuthi-amman-2-jiohotstar",
+      "title": "Mookuthi Amman 2",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "JioHotstar",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
       "id": "ml-o-saathi-re-netflix",
       "title": "O Saathi Re",
       "language": "ml",
@@ -92,6 +114,60 @@
       "checkedAt": "2026-12-14"
     },
     {
+      "id": "ta-scene-netflix",
+      "title": "Scene",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "te-secret-soldier-sun-nxt",
+      "title": "Secret Soldier",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "Sun NXT",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "te-srimathi-zee5",
+      "title": "Srimathi",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-04",
+      "platform": "ZEE5",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
       "id": "te-summer-holidays-sonyliv",
       "title": "Summer Holidays",
       "language": "te",
@@ -105,9 +181,13 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-december-2026-scene-summer-holidays-srimathi-and-more-on-netflix-sonyliv-and-sun-nxt"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "ml-bouma-netflix",
@@ -127,9 +207,49 @@
         {
           "name": "Kerala TV",
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8xOUEzSWtKdWktbmlGUjRpOXZ1d1BDN3FIZkVXb2c3NnZQdDBtV1NXbDc0cnZCQ1VFVExteHI4VzZZVjhjdXhYMmRMZE84dlNUcTJLX0Nyc1JGQk1RUGtaNmxtRGZsOVhDMjhOMEI1ZDdPZUJVS2ExWlR1c9IBgAFBVV95cUxQYmVGVmJrd0VVSHRXU2ZIU1FCRV8xWVNzaTNDSDE5Tkhabmg4eXd5N1JkaTk0ZXRXbVAzMW1HN3RPM0Q0cEQyTEpoMXdFRU9TWVItdnlMUVc1eEx0TGZpX3RkRkxZcWFKejlIM1o0dGZBRVFNSDN5V0x4dXFmcHVRbQ?oc=5"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "te-ee-paata-korinavaaru-etv-win",
+      "title": "Ee Paata Korinavaaru",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-10",
+      "platform": "ETV Win",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "ta-singgaramm-prime-video",
+      "title": "Singgaramm",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-10",
+      "platform": "Prime Video",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "ml-aaram-sonyliv",
@@ -149,9 +269,31 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/south-indian-ott-releases-this-week-dec-7-13-2026-6-movies-to-watch-on-sonyliv-netflix-and-more"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "te-bhogi-prime-video",
+      "title": "Bhogi",
+      "language": "te",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Prime Video",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "te-donga-naa-koduku-netflix",
@@ -171,9 +313,13 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "te-itllu-arjuna-jiohotstar",
@@ -189,9 +335,13 @@
         {
           "name": "Esquire India",
           "url": "https://www.esquireindia.co.in/entertainment/what-to-stream/tamil-telugu-ott-releases-this-week-dec-7-13-2026-netflix-to-jiohotstar-3-movies-to-watch"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "ta-john-doe-netflix",
@@ -211,6 +361,10 @@
         {
           "name": "Kerala TV",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55ekRGeVVBbFB2aFVsNHMxeEw0WjdmM0JJN1JEREl1MjFBbzV3cUJ5UERfR0ZDbk82cTQ2NU9BVFBPUFN0Yjhic181akRaSkhXZGZYemVBdGp0MHVlSGx4Z01iMXhHTVlQX1HSAW9BVV95cUxOTnR0Q2xTWmxmYkI5OTJ4QkRpZzd0NFdSWm9zYktYQnpqeWZsTGdLUERaWmhyU21USmd3SmRCWG9pc1huOHJOT2RmSjc4ZVA2eDhCNk04NlZNaTUxQThOaTU3YzVzQ2FiUlZIZHpfQ0U?oc=5"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
       "checkedAt": "2026-12-15"
@@ -229,9 +383,31 @@
         {
           "name": "TechnoSports",
           "url": "https://technosports.co.in/malayalam-ott-releases-week/"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
-      "checkedAt": "2026-12-14"
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "ta-niram-prime-video",
+      "title": "Niram",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-11",
+      "platform": "Prime Video",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "ml-prahaar-the-untold-story-of-ujjwal-nikam-netflix",
@@ -321,16 +497,34 @@
       "status": "reported",
       "sources": [
         {
-          "name": "123telugu",
-          "url": "https://www.123telugu.com/mnews/ott-buzz-aakasamlo-oka-tara-to-stream-on-netflix-from-december-18-hk.html"
-        },
-        {
           "name": "FilmiBeat",
           "url": "https://www.filmibeat.com/telugu/movies/aakasamlo-oka-tara/ott.html"
         },
         {
           "name": "123telugu.com",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeHU4RmYycHpiRWMzQUFsZS1YakJJVV9ISDhYbjdyNjd6di14aTJaRzhaRzJiaVhvSVRlZG9sejdhTkN0WXBxamhyRFpWMG1TRUM4NV96QktOOTR1VE1CZnBjVnd2dTU1aEFUMDc5VHBrUE42UUtXZVNGb3RBVm5aZkdBMlJCd3QwaDZyUlBIdEttaVpvU0d1VTg4RS1FcEdheExYSWNwa2_SAbABQVVfeXFMT3VsUC1EYjlRVlJLR29nR2F6SE93VGMxUHY4UzdfczlLU0U0TDVPUWJrM3hna0MySjRDeGJGdHNRWXU4UjAxMzhVaGRwWkRYVnZ4OHp5UHl5ZHJmU2R0S1BtdHJqSkJETmRKamowZ25lcnUxVXAxelZFN2ZaRDA3dU9sMU9LZ0tVOS1BcDRRTXVZOVRFTXVlcE1IRUlGMXhTZUR1UXZZeE44SzAtQ2pnWEY?oc=5"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-telugu-2025-aha-prime-video-netflix-zee5-hotstar-sunnxt-and-sonyliv-6-1079.html"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "ta-appa-kutty-prime-video",
+      "title": "Appa Kutty",
+      "language": "ta",
+      "year": null,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "Prime Video",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
       "checkedAt": "2026-12-15"
@@ -415,6 +609,10 @@
         {
           "name": "Deccan Chronicle",
           "url": "https://www.deccanchronicle.com/amp/entertainment/ott/dhanushs-om-ott-release-date-2012212"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
       "checkedAt": "2026-12-15"
@@ -437,6 +635,10 @@
         {
           "name": "Kerala TV",
           "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1LWG5zdWx3eTRtaFpuZXFfcTIxNHMxUnZuN3hBelBqSHlkMnhMX1pJc2t0X2s2Y2hKY0xpSnlwQklUVHhxOE5IdW9KWG81UXJCYl9ySEY4NHdYNjg4b2VYUjZlUWk2aDZfUDhfR1RDMGRSWl9zM2IwSkR30gF_QVVfeXFMUE9DaTcxdnhtQl9aVWVIcEdoOUhQekZsUlRMcXFGSEpib01IWlFoNGJoS0VaREJzbF9qQ3JQWGRKbWh6cGV0YzdkSEFiTHhTbFVPTnlLbjNEckh2LVI1b2drUUxMWWNmcW83bWdZWkc3THNrckRUVmVLaXM4eTdYUQ?oc=5"
+        },
+        {
+          "name": "FilmiBeat",
+          "url": "https://www.filmibeat.com/top-listing/new-ott-releases-this-week-in-tamil-2025-netflix-aha-prime-video-sunnxt-zee5-hotstar-and-sonyliv-5-1080.html"
         }
       ],
       "checkedAt": "2026-12-15"
