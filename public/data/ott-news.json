@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T06:25:23Z",
+  "updatedAt": "2026-12-15T06:40:00Z",
   "items": [
     {
       "id": "ml-the-man-with-the-bag-prime-video",
@@ -393,6 +393,28 @@
         {
           "name": "Kerala TV",
           "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5nN0gwZ3ZLekFKMjlUN2ZIdVFPenZDV3pGU05rWHVaNzE1UHE3a1dfcUROVnI0UlFLN3JIWk5ibmtCM2dRTzI5NDU1Y0RPTmdDZFVPa3BNSmYyNGFxdXZrdWV1VHBSNEsyWlNhV2JKNjdxQjdCWVR5RHNR0gF_QVVfeXFMTzMyOHdBMklMOUJ5elFodmxfTVdwZkhJUkJUaUhHaUI4VG5LSm82ZkVDNzkya2x2R25GcmFRVmxjWTFvaklMdFl3dkRuUFh5YUNQQVo2NXNxTUZlZU1VOFRxUzNYQ2NOdUp3clREYmZOdFl6MnZvdWgwdW9pdWFvZw?oc=5"
+        }
+      ],
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "ta-om-operation-mole-netflix",
+      "title": "O.M: Operation Mole",
+      "language": "ta",
+      "year": 2026,
+      "tmdbId": null,
+      "date": "2026-12-18",
+      "platform": "Netflix",
+      "country": "IN",
+      "status": "reported",
+      "sources": [
+        {
+          "name": "FilmiBeat",
+          "url": "https://filmibeat.com/tamil/movies/om-operation-mole/ott.html"
+        },
+        {
+          "name": "Deccan Chronicle",
+          "url": "https://www.deccanchronicle.com/amp/entertainment/ott/dhanushs-om-ott-release-date-2012212"
         }
       ],
       "checkedAt": "2026-12-15"
