@@ -4,6 +4,7 @@ import { describeError } from '../lib/errors';
 import { goBack, href } from '../lib/router';
 import { yearOf } from '../lib/release';
 import { Icon, Poster, Spinner, languageName } from '../components/ui';
+import { WatchButton } from '../components/WatchButton';
 
 interface Row {
   id: number;
@@ -143,6 +144,7 @@ export function PersonScreen({ id }: { id: number }) {
                     {r.rating !== null ? <><Icon.star className="inline-icon" /> {r.rating.toFixed(1)}</> : 'Unknown'}
                     <div style={{ fontSize: 11 }}>TMDB</div>
                   </span>
+                  <WatchButton id={r.id} title={r.title} />
                 </a>
               ))}
             </div>

@@ -6,6 +6,7 @@ import { countryName } from '../lib/providers';
 import { formatChecked, formatDate, todayISO } from '../lib/release';
 import { href } from '../lib/router';
 import { Icon, Poster, Spinner } from '../components/ui';
+import { WatchButton } from '../components/WatchButton';
 
 const LANG_KEY = 'ottspot.calLang';
 
@@ -192,7 +193,7 @@ function CalRow({ e, today, differs }: { e: CalEntry; today: string; differs: bo
       {e.id > 0 ? (
         <a className="item" href={href.movie(e.id)}>
           {body}
-          <Icon.chevron className="chev" />
+          <WatchButton id={e.id} title={e.title} />
         </a>
       ) : (
         <div className="item">{body}</div>
@@ -237,6 +238,7 @@ function Awaiting({ list }: { list: AwaitEntry[] }) {
           <a className="btn small" href={webSearchUrl(a.title, a.released.slice(0, 4))} target="_blank" rel="noreferrer">
             Search
           </a>
+          <WatchButton id={a.id} title={a.title} />
         </div>
       ))}
     </details>

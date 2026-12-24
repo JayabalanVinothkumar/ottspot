@@ -5,6 +5,7 @@ import { href } from '../lib/router';
 import { getRecent } from '../lib/recent';
 import { yearOf } from '../lib/release';
 import { Icon, Poster, Spinner, languageName } from '../components/ui';
+import { WatchButton } from '../components/WatchButton';
 
 const LAST_QUERY = 'ottspot.lastQuery';
 
@@ -94,7 +95,7 @@ export function SearchScreen({ hasKey }: { hasKey: boolean }) {
                   <div className="title">{m.title}</div>
                   <div className="sub">{[yearOf(m.release_date) || 'Year unknown', languageName(m.original_language)].join(' · ')}</div>
                 </div>
-                <Icon.chevron className="chev" />
+                <WatchButton id={m.id} title={m.title} />
               </a>
             ))}
           </div>
@@ -137,7 +138,7 @@ export function SearchScreen({ hasKey }: { hasKey: boolean }) {
                   <div className="title">{m.title}</div>
                   <div className="sub">{m.year || 'Year unknown'}</div>
                 </div>
-                <Icon.chevron className="chev" />
+                <WatchButton id={m.id} title={m.title} />
               </a>
             ))}
           </div>

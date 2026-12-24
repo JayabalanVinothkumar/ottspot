@@ -152,3 +152,13 @@ describe('open links', () => {
     expect(openUrl(jio, 'Maharaja', 1)).toBe('https://tmdb/in');
   });
 });
+
+describe('adding by title', () => {
+  it('splits an optional year off a title', async () => {
+    const { splitTitleYear } = await import('./watchlist');
+    expect(splitTitleYear('Thug Life 2025')).toEqual({ title: 'Thug Life', year: '2025' });
+    expect(splitTitleYear('Manjummel Boys (2024)')).toEqual({ title: 'Manjummel Boys', year: '2024' });
+    expect(splitTitleYear('1917')).toEqual({ title: '1917', year: '' });
+    expect(splitTitleYear('Lucky Baskhar')).toEqual({ title: 'Lucky Baskhar', year: '' });
+  });
+});

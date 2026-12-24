@@ -1,4 +1,5 @@
-import { getMovie, type MovieDetails } from './tmdb';
+import { pickMovie } from './news';
+import { getMovie, searchMulti, type MovieDetails } from './tmdb';
 import { HOME, countryName, offerSignature, isStreamingIn } from './providers';
 import { formatDate, todayISO, upcomingDigitalRelease, yearOf } from './release';
 
@@ -72,6 +73,8 @@ export interface WatchItem {
   snapshot: Snapshot | null;
   changes: string[]; // highlighted until you open the movie
   error?: string;
+  manual?: boolean; // added by title only: TMDB had no match yet (id is negative)
+  language?: string; // for manual items, the language you picked, if any
 }
 
 const LIST_KEY = 'ottspot.watchlist';
@@ -129,6 +132,24 @@ export function addToWatchlist(movie: MovieDetails, checkedAt: number): void {
   saveWatchlist(list);
 }
 
+/** Saves a movie by title alone when TMDB has no match. Returns false if it is already on the list. */
+export function addManualToWatchlist(title: string, year: string, language?: string): boolean {
+  const t = title.trim();
+  if (!t) return false;
+  const list = getWatchlist();
+  const key = t.toLowerCase();
+  if (list.some((w) => w.title.toLowerCase() === key && (w.year || '') === (year || ''))) return false;
+  list.unshift({ id: -Date.now(), title: t, year, poster: null, addedAt: Date.now(), checkedAt: null, snapshot: null, changes: [], manual: true, language: language || undefined });
+  saveWatchlist(list);
+  return true;
+}
+
+/** "Title (2024)" or "Title 2024" -> { title, year }. */
+export function splitTitleYear(line: string): { title: string; year: string } {
+  const m = line.trim().match(/^(.*?)[\s,]*\(?((?:19|20)\d\d)\)?$/);
+  return m && m[1].trim() ? { title: m[1].trim(), year: m[2] } : { title: line.trim(), year: '' };
+}
+
 export function removeFromWatchlist(id: number): void {
   saveWatchlist(getWatchlist().filter((w) => w.id !== id));
 }
@@ -154,6 +175,23 @@ export async function recheckWatchlist(onProgress?: (done: number, total: number
     const it = items[i];
     onProgress?.(i, items.length);
     if (it.checkedAt && Date.now() - it.checkedAt < RECHECK_AFTER) continue;
+    if (it.manual) {
+      try {
+        const hits = await searchMulti(it.title);
+        const movies = hits.filter((h): h is Extract<(typeof hits)[number], { media_type: 'movie' }> => h.media_type === 'movie');
+        const pick = pickMovie({ title: it.title, language: it.language ?? '', year: it.year ? Number(it.year) : null }, movies);
+        if (pick.movieId && !items.some((x) => x.id === pick.movieId)) {
+          const { movie, checkedAt } = await getMovie(pick.movieId, { force: true });
+          Object.assign(it, { id: movie.id, title: movie.title, year: yearOf(movie.release_date), poster: movie.poster_path, snapshot: snapshotOf(movie), checkedAt, manual: false, changes: [...it.changes, 'Found on TMDB'] });
+          changed++;
+        } else it.checkedAt = Date.now();
+        delete it.error;
+      } catch {
+        it.error = 'Could not re-check. Showing the last saved result.';
+        break;
+      }
+      continue;
+    }
     try {
       const { movie, checkedAt, stale } = await getMovie(it.id, { force: true });
       if (stale) {
@@ -177,8 +215,14 @@ export async function recheckWatchlist(onProgress?: (done: number, total: number
   }
   // Merge back so items added or removed meanwhile are respected.
   const current = getWatchlist();
-  const updated = current.map((c) => items.find((i) => i.id === c.id) ?? c);
+  const updated = current.map((c) => items.find((i) => i.addedAt === c.addedAt && i.title.toLowerCase() === c.title.toLowerCase()) ?? items.find((i) => i.id === c.id) ?? c);
   saveWatchlist(updated);
   onProgress?.(items.length, items.length);
   return changed;
+}
+
+/** Adds a movie by its TMDB id (looks it up first). */
+export async function addToWatchlistById(id: number): Promise<void> {
+  const { movie, checkedAt } = await getMovie(id);
+  addToWatchlist(movie, checkedAt);
 }
